@@ -1,0 +1,7 @@
+seed = 42
+families = 36
+payments_per_family = 30
+samples = 24
+horizon_minutes = 120
+max_hops = 3
+review_fraction = 0.25

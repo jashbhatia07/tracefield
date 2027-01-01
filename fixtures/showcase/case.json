@@ -1,0 +1,37 @@
+{
+  "complaint": {
+    "caseId": "CASE-1042",
+    "referenceAlias": "REF-7Q2M",
+    "openedAt": "2026-04-18T10:06:00+05:30",
+    "analystAlias": "ANL-07"
+  },
+  "seedEventId": "EV-501",
+  "datasetVersion": "DEMO-V1",
+  "replays": {
+    "before": "2026-04-18T10:15:00+05:30",
+    "after": "2026-04-18T10:40:00+05:30"
+  },
+  "defaultQuery": {
+    "caseId": "CASE-1042",
+    "asOf": "2026-04-18T10:40:00+05:30",
+    "horizonMinutes": 60,
+    "maxHops": 3
+  },
+  "aliases": {
+    "AC-8F1": "Reported sender",
+    "AC-2K9": "First recipient",
+    "AC-4M2": "Onward account",
+    "AC-7R6": "Onward account",
+    "AC-9T3": "Adjacent merchant",
+    "AC-5P8": "Competing source"
+  },
+  "events": [
+    {"eventId":"EV-506","referenceAlias":"REF-5J1C","occurredAt":"2026-04-18T10:12:00+05:30","receivedAt":"2026-04-18T10:28:00+05:30","fromAlias":"AC-4M2","toAlias":"AC-2K9","amountPaise":200000,"rail":"upi_demo","kind":"reversal","reversesEventId":"EV-503","datasetVersion":"DEMO-V1"},
+    {"eventId":"EV-504","referenceAlias":"REF-4T8B","occurredAt":"2026-04-18T10:09:00+05:30","receivedAt":"2026-04-18T10:09:08+05:30","fromAlias":"AC-2K9","toAlias":"AC-7R6","amountPaise":400000,"rail":"imps_demo","kind":"payment","reversesEventId":null,"datasetVersion":"DEMO-V1"},
+    {"eventId":"EV-501","referenceAlias":"REF-7Q2M","occurredAt":"2026-04-18T09:58:00+05:30","receivedAt":"2026-04-18T09:58:10+05:30","fromAlias":"AC-8F1","toAlias":"AC-2K9","amountPaise":1000000,"rail":"upi_demo","kind":"payment","reversesEventId":null,"datasetVersion":"DEMO-V1"},
+    {"eventId":"EV-502","referenceAlias":"REF-6A3S","occurredAt":"2026-04-18T10:02:00+05:30","receivedAt":"2026-04-18T10:02:18+05:30","fromAlias":"AC-5P8","toAlias":"AC-2K9","amountPaise":850000,"rail":"neft_demo","kind":"payment","reversesEventId":null,"datasetVersion":"DEMO-V1"},
+    {"eventId":"EV-505","referenceAlias":"REF-8W9D","occurredAt":"2026-04-18T10:11:00+05:30","receivedAt":"2026-04-18T10:11:13+05:30","fromAlias":"AC-7R6","toAlias":"AC-9T3","amountPaise":125000,"rail":"upi_demo","kind":"payment","reversesEventId":null,"datasetVersion":"DEMO-V1"},
+    {"eventId":"EV-503","referenceAlias":"REF-3Q6F","occurredAt":"2026-04-18T10:05:00+05:30","receivedAt":"2026-04-18T10:05:11+05:30","fromAlias":"AC-2K9","toAlias":"AC-4M2","amountPaise":600000,"rail":"upi_demo","kind":"payment","reversesEventId":null,"datasetVersion":"DEMO-V1"},
+    {"eventId":"EV-490","referenceAlias":"REF-7Q2M","occurredAt":"2026-04-17T14:20:00+05:30","receivedAt":"2026-04-17T14:20:03+05:30","fromAlias":"AC-1Z7","toAlias":"AC-6J4","amountPaise":275000,"rail":"upi_demo","kind":"payment","reversesEventId":null,"datasetVersion":"DEMO-V1"}
+  ]
+}

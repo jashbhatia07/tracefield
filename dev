@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
+
+python_bin="${WORKBENCH_PYTHON:-.venv/bin/python}"
+if [[ -z "${WORKBENCH_PYTHON:-}" && ! -x "$python_bin" ]]; then
+  python3 -m venv .venv
+fi
+if ! command -v "$python_bin" >/dev/null 2>&1; then
+  echo "Python executable unavailable: $python_bin" >&2
+  exit 1
+fi
+if ! "$python_bin" -c 'import fastapi, duckdb, uvicorn' >/dev/null 2>&1; then
+  "$python_bin" -m pip install -r requirements.txt
+fi
+if [[ ! -x web/node_modules/.bin/vite ]]; then
+  npm --prefix web ci --no-audit --no-fund
+fi
+npm --prefix web run build
+port="${WORKBENCH_PORT:-8042}"
+echo "Workbench · http://127.0.0.1:$port"
+exec "$python_bin" -m uvicorn app.api:app --host 127.0.0.1 --port "$port"

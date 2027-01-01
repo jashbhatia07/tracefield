@@ -1,0 +1,14 @@
+{
+  "before": {
+    "edges": ["EV-501", "EV-503", "EV-504", "EV-505"],
+    "cOutstandingPaise": 600000
+  },
+  "after": {
+    "edges": ["EV-501", "EV-503", "EV-504", "EV-505", "EV-506"],
+    "cOutstandingPaise": 400000,
+    "cAttributionPaise": [0, 600000],
+    "reversalAttributionPaise": [0, 200000]
+  },
+  "competingEvidenceId": "EV-502",
+  "duplicateSeedIds": ["EV-490", "EV-501"]
+}

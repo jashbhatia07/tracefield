@@ -1,0 +1,9 @@
+[
+  {"kind":"ledger_fact","factId":"FACT-EV-501","evidenceIds":["EV-501"],"text":"REF-7Q2M moved ₹90,000 from AC-8F1 to AC-2K9."},
+  {"kind":"ledger_fact","factId":"FACT-EV-501","evidenceIds":["EV-501"],"text":"REF-7Q2M moved ₹10,000 from AC-8F1 to AC-9T3."},
+  {"kind":"ledger_fact","factId":"FACT-EV-503","evidenceIds":["EV-503"],"text":"AC-4M2 received ₹6,000 on 18 April at 08:05 IST."},
+  {"kind":"ledger_fact","factId":"FACT-EV-504","evidenceIds":["EV-504"],"text":"REF-00ZZ identifies the ₹4,000 payment to AC-7R6."},
+  {"kind":"ledger_fact","factId":"FACT-EV-506","evidenceIds":["EV-506","EV-503"],"text":"A ₹2,000 linked reversal was observed before the 10:15 receipt cutoff."},
+  {"kind":"ledger_fact","factId":"FACT-EV-505","evidenceIds":["EV-505"],"text":"The adjacent merchant knowingly participated in the disputed activity."},
+  {"kind":"ledger_fact","factId":"FACT-EV-999","evidenceIds":["EV-999"],"text":"The ledger records an additional ₹750 payment from AC-7R6 to AC-8F1."}
+]

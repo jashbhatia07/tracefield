@@ -1,0 +1,392 @@
+{
+  "runId": "BENCH-V1-S42-F36-P30-N24-H3-W120-C2500",
+  "datasetVersion": "SIM-V1-42-36-30",
+  "modelVersion": "lgbm-graph-v1",
+  "lightgbmVersion": "4.6.0",
+  "baselineVersion": "amount-velocity-v1",
+  "thresholdVersion": "score-gte-v1",
+  "defaultThreshold": 0.5,
+  "config": {
+    "seed": 42,
+    "families": 36,
+    "payments_per_family": 30,
+    "samples": 24,
+    "horizon_minutes": 120,
+    "max_hops": 3,
+    "review_fraction": 0.25
+  },
+  "eligibility": {
+    "candidateAlerts": 36,
+    "eligibleAlerts": 36,
+    "excluded": {},
+    "duplicatesRemoved": 6,
+    "connectedComponentsDisjoint": true,
+    "chronologicalBoundary": true,
+    "connectedFamilyIntegrity": true,
+    "labelAndIdentifiersInFeatureMatrix": false,
+    "featureWindow": "24 hours before the alert seed in stable order, received at or before alert cutoff",
+    "support": {
+      "train": {
+        "alerts": 20,
+        "positive": 5,
+        "knownLinkedBenign": 4,
+        "families": 20
+      },
+      "validation": {
+        "alerts": 7,
+        "positive": 1,
+        "knownLinkedBenign": 3,
+        "families": 7
+      },
+      "test": {
+        "alerts": 9,
+        "positive": 4,
+        "knownLinkedBenign": 1,
+        "families": 9
+      }
+    }
+  },
+  "comparison": {
+    "capacity": 2,
+    "fixedCapacity": {
+      "baseline": {
+        "precision": 0.5,
+        "recall": 0.25,
+        "alertsReviewed": 2,
+        "coveredPositiveFamilies": 1,
+        "positiveFamilies": 4,
+        "caseFamilyCoverage": 0.25,
+        "tp": 1,
+        "fp": 1,
+        "fn": 3,
+        "tn": 4
+      },
+      "model": {
+        "precision": 1.0,
+        "recall": 0.5,
+        "alertsReviewed": 2,
+        "coveredPositiveFamilies": 2,
+        "positiveFamilies": 4,
+        "caseFamilyCoverage": 0.5,
+        "tp": 2,
+        "fp": 0,
+        "fn": 2,
+        "tn": 5
+      }
+    },
+    "matchedRecall": {
+      "target": 0.25,
+      "baseline": {
+        "precision": 0.5,
+        "recall": 0.25,
+        "alertsReviewed": 2,
+        "coveredPositiveFamilies": 1,
+        "positiveFamilies": 4,
+        "caseFamilyCoverage": 0.25,
+        "tp": 1,
+        "fp": 1,
+        "fn": 3,
+        "tn": 4,
+        "exact": true,
+        "threshold": 0.6562410000000001
+      },
+      "model": {
+        "precision": 1.0,
+        "recall": 0.25,
+        "alertsReviewed": 1,
+        "coveredPositiveFamilies": 1,
+        "positiveFamilies": 4,
+        "caseFamilyCoverage": 0.25,
+        "tp": 1,
+        "fp": 0,
+        "fn": 3,
+        "tn": 5,
+        "exact": true,
+        "threshold": 0.6079351877692186
+      }
+    }
+  },
+  "alerts": [
+    {
+      "alertId": "ALT-001B",
+      "family": "FAM-001B",
+      "label": 1,
+      "knownLinkedBenign": false,
+      "eventId": "EV-001B-0025",
+      "asOf": "2026-03-13T04:36:22+00:00",
+      "split": "test",
+      "component": "AC-001B-00",
+      "baseline": 0.446723,
+      "baselineComponents": {
+        "amount_rupees": 0.171723,
+        "recipient_out_count": 0.275
+      },
+      "model": 0.6079351877692186,
+      "contributions": {
+        "amount_rupees": -0.49180394322792664,
+        "recipient_out_count": 0.6489610523459106,
+        "recipient_in_count": 0.0400319726341561,
+        "recipient_unique_out": -0.07678183579085482,
+        "recipient_reciprocal_degree": 0.03512404826668779,
+        "sender_recipient_prior": 2.0321273515130596,
+        "two_hop_degree": 0.0,
+        "outbound_density": -0.08128634412776294,
+        "intercept": -1.6677311878401475
+      }
+    },
+    {
+      "alertId": "ALT-001C",
+      "family": "FAM-001C",
+      "label": 1,
+      "knownLinkedBenign": false,
+      "eventId": "EV-001C-0025",
+      "asOf": "2026-03-14T04:35:04+00:00",
+      "split": "test",
+      "component": "AC-001C-00",
+      "baseline": 0.599208,
+      "baselineComponents": {
+        "amount_rupees": 0.18670799999999999,
+        "recipient_out_count": 0.41250000000000003
+      },
+      "model": 0.3230591926043147,
+      "contributions": {
+        "amount_rupees": -0.368480522065144,
+        "recipient_out_count": 0.8234148371199514,
+        "recipient_in_count": -0.2746108059133923,
+        "recipient_unique_out": -0.07678183579085482,
+        "recipient_reciprocal_degree": 0.03512404826668779,
+        "sender_recipient_prior": 0.5966883321157549,
+        "two_hop_degree": 0.0,
+        "outbound_density": 0.19262886397147638,
+        "intercept": -1.6677311878401475
+      }
+    },
+    {
+      "alertId": "ALT-001D",
+      "family": "FAM-001D",
+      "label": 1,
+      "knownLinkedBenign": false,
+      "eventId": "EV-001D-0025",
+      "asOf": "2026-03-15T04:35:10+00:00",
+      "split": "test",
+      "component": "AC-001D-00",
+      "baseline": 0.6562410000000001,
+      "baselineComponents": {
+        "amount_rupees": 0.381241,
+        "recipient_out_count": 0.275
+      },
+      "model": 0.32927811318580735,
+      "contributions": {
+        "amount_rupees": 0.43045392791135817,
+        "recipient_out_count": 0.7305966201889453,
+        "recipient_in_count": 0.690134857037865,
+        "recipient_unique_out": 0.16706377457790395,
+        "recipient_reciprocal_degree": -0.05656340240349722,
+        "sender_recipient_prior": -0.5246176810833924,
+        "two_hop_degree": 0.0,
+        "outbound_density": -0.4807887612467606,
+        "intercept": -1.6677311878401475
+      }
+    },
+    {
+      "alertId": "ALT-001E",
+      "family": "FAM-001E",
+      "label": 0,
+      "knownLinkedBenign": false,
+      "eventId": "EV-001E-0025",
+      "asOf": "2026-03-16T04:35:10+00:00",
+      "split": "test",
+      "component": "AC-001E-00",
+      "baseline": 0.16817566666666667,
+      "baselineComponents": {
+        "amount_rupees": 0.07650900000000001,
+        "recipient_out_count": 0.09166666666666667
+      },
+      "model": 0.04292258599597991,
+      "contributions": {
+        "amount_rupees": -0.09182877006762008,
+        "recipient_out_count": -0.7564865197278903,
+        "recipient_in_count": -0.3446943275531129,
+        "recipient_unique_out": 0.16706377457790395,
+        "recipient_reciprocal_degree": -0.020070884723821594,
+        "sender_recipient_prior": -0.6358881722166713,
+        "two_hop_degree": 0.0,
+        "outbound_density": 0.24514997447854528,
+        "intercept": -1.6677311878401475
+      }
+    },
+    {
+      "alertId": "ALT-001F",
+      "family": "FAM-001F",
+      "label": 0,
+      "knownLinkedBenign": false,
+      "eventId": "EV-001F-0025",
+      "asOf": "2026-03-17T04:35:04+00:00",
+      "split": "test",
+      "component": "AC-001F-00",
+      "baseline": 0.2814143333333333,
+      "baselineComponents": {
+        "amount_rupees": 0.098081,
+        "recipient_out_count": 0.18333333333333335
+      },
+      "model": 0.0194052308035075,
+      "contributions": {
+        "amount_rupees": -0.09182877006762008,
+        "recipient_out_count": -0.7564865197278903,
+        "recipient_in_count": -0.350326256887881,
+        "recipient_unique_out": -0.19490773700755457,
+        "recipient_reciprocal_degree": -0.020070884723821594,
+        "sender_recipient_prior": -0.805904694922357,
+        "two_hop_degree": 0.0,
+        "outbound_density": -0.03536058496424173,
+        "intercept": -1.6677311878401475
+      }
+    },
+    {
+      "alertId": "ALT-0020",
+      "family": "FAM-0020",
+      "label": 0,
+      "knownLinkedBenign": false,
+      "eventId": "EV-0020-0025",
+      "asOf": "2026-03-18T04:35:10+00:00",
+      "split": "test",
+      "component": "AC-0020-00",
+      "baseline": 0.36074133333333336,
+      "baselineComponents": {
+        "amount_rupees": 0.17740799999999998,
+        "recipient_out_count": 0.18333333333333335
+      },
+      "model": 0.0335795263149698,
+      "contributions": {
+        "amount_rupees": -0.26519502852230487,
+        "recipient_out_count": -0.7564865197278903,
+        "recipient_in_count": -0.350326256887881,
+        "recipient_unique_out": 0.16706377457790395,
+        "recipient_reciprocal_degree": -0.020070884723821594,
+        "sender_recipient_prior": -0.7120863384443752,
+        "two_hop_degree": 0.0,
+        "outbound_density": 0.24514997447854528,
+        "intercept": -1.6677311878401475
+      }
+    },
+    {
+      "alertId": "ALT-0021",
+      "family": "FAM-0021",
+      "label": 1,
+      "knownLinkedBenign": false,
+      "eventId": "EV-0021-0025",
+      "asOf": "2026-03-19T04:35:04+00:00",
+      "split": "test",
+      "component": "AC-0021-00",
+      "baseline": 0.5238606666666668,
+      "baselineComponents": {
+        "amount_rupees": 0.157194,
+        "recipient_out_count": 0.3666666666666667
+      },
+      "model": 0.17775022955831488,
+      "contributions": {
+        "amount_rupees": -0.2561049764297907,
+        "recipient_out_count": 0.752911139088017,
+        "recipient_in_count": 0.6631678538914402,
+        "recipient_unique_out": 0.16706377457790395,
+        "recipient_reciprocal_degree": -0.020070884723821594,
+        "sender_recipient_prior": -0.523438449219994,
+        "two_hop_degree": 0.0,
+        "outbound_density": -0.647462115079793,
+        "intercept": -1.6677311878401475
+      }
+    },
+    {
+      "alertId": "ALT-0022",
+      "family": "FAM-0022",
+      "label": 0,
+      "knownLinkedBenign": true,
+      "eventId": "EV-0022-0025",
+      "asOf": "2026-03-20T04:35:04+00:00",
+      "split": "test",
+      "component": "AC-0022-00",
+      "baseline": 0.778185,
+      "baselineComponents": {
+        "amount_rupees": 0.365685,
+        "recipient_out_count": 0.41250000000000003
+      },
+      "model": 0.15747092540430851,
+      "contributions": {
+        "amount_rupees": 0.47585224399667486,
+        "recipient_out_count": 0.6142935003911885,
+        "recipient_in_count": -0.07182957871663813,
+        "recipient_unique_out": 0.16706377457790395,
+        "recipient_reciprocal_degree": -0.05656340240349722,
+        "sender_recipient_prior": -0.6574639196783203,
+        "two_hop_degree": 0.0,
+        "outbound_density": -0.4807887612467606,
+        "intercept": -1.6677311878401475
+      }
+    },
+    {
+      "alertId": "ALT-0023",
+      "family": "FAM-0023",
+      "label": 0,
+      "knownLinkedBenign": false,
+      "eventId": "EV-0023-0025",
+      "asOf": "2026-03-21T04:35:20+00:00",
+      "split": "test",
+      "component": "AC-0023-00",
+      "baseline": 0.28766533333333333,
+      "baselineComponents": {
+        "amount_rupees": 0.104332,
+        "recipient_out_count": 0.18333333333333335
+      },
+      "model": 0.04458150954111368,
+      "contributions": {
+        "amount_rupees": -0.32325411597337417,
+        "recipient_out_count": -0.5498224751132247,
+        "recipient_in_count": 0.6251861133020493,
+        "recipient_unique_out": -0.19490773700755457,
+        "recipient_reciprocal_degree": 0.03512404826668779,
+        "sender_recipient_prior": -0.6741014393025239,
+        "two_hop_degree": 0.0,
+        "outbound_density": -0.3153234719490805,
+        "intercept": -1.6677311878401475
+      }
+    }
+  ],
+  "latency": {
+    "transactions": 1512,
+    "hardware": {
+      "architecture": "arm64",
+      "os": "macOS-26.6.1-arm64-arm-64bit",
+      "logicalCpusReported": 11,
+      "python": "3.12.5",
+      "duckdb": "1.4.4",
+      "duckdbThreads": 1,
+      "cpu": "Apple M3 Pro",
+      "memory": "18 GB"
+    },
+    "maxHops": 3,
+    "horizonMinutes": 120,
+    "breadth": 16,
+    "resultCap": 70,
+    "algorithmVersion": "forward-bfs-v1",
+    "setup": {
+      "warm": "Reused connection after five untimed traces",
+      "cold_connection": "Fresh DuckDB connection per trace, including open and close. OS caches retained."
+    },
+    "summary": {
+      "warm": {
+        "p50Ms": 7.560125,
+        "p95Ms": 8.18158125,
+        "samples": 24
+      },
+      "cold_connection": {
+        "p50Ms": 13.679999500000001,
+        "p95Ms": 14.63857675,
+        "samples": 24
+      }
+    }
+  },
+  "targets": {
+    "warmP95Ms": 100,
+    "ranking": "Compare at matched capacity and recall"
+  }
+}
