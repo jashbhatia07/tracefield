@@ -1,0 +1,324 @@
+{
+  "transactions": 1512,
+  "hardware": {
+    "architecture": "arm64",
+    "os": "macOS-26.6.1-arm64-arm-64bit",
+    "logicalCpusReported": 11,
+    "python": "3.12.5",
+    "duckdb": "1.4.4",
+    "duckdbThreads": 1,
+    "cpu": "Apple M3 Pro",
+    "memory": "18 GB"
+  },
+  "maxHops": 3,
+  "horizonMinutes": 120,
+  "breadth": 16,
+  "resultCap": 70,
+  "algorithmVersion": "forward-bfs-v1",
+  "setup": {
+    "warm": "Reused connection after five untimed traces",
+    "cold_connection": "Fresh DuckDB connection per trace, including open and close. OS caches retained."
+  },
+  "summary": {
+    "warm": {
+      "p50Ms": 7.560125,
+      "p95Ms": 8.18158125,
+      "samples": 24
+    },
+    "cold_connection": {
+      "p50Ms": 13.679999500000001,
+      "p95Ms": 14.63857675,
+      "samples": 24
+    }
+  },
+  "samples": [
+    {
+      "setup": "warm",
+      "alertId": "ALT-001C",
+      "milliseconds": 7.541417,
+      "edges": 5
+    },
+    {
+      "setup": "warm",
+      "alertId": "ALT-001B",
+      "milliseconds": 7.749458,
+      "edges": 5
+    },
+    {
+      "setup": "warm",
+      "alertId": "ALT-0020",
+      "milliseconds": 7.934125,
+      "edges": 5
+    },
+    {
+      "setup": "warm",
+      "alertId": "ALT-001D",
+      "milliseconds": 7.666042,
+      "edges": 5
+    },
+    {
+      "setup": "warm",
+      "alertId": "ALT-0023",
+      "milliseconds": 7.533458,
+      "edges": 5
+    },
+    {
+      "setup": "warm",
+      "alertId": "ALT-001F",
+      "milliseconds": 7.563792,
+      "edges": 5
+    },
+    {
+      "setup": "warm",
+      "alertId": "ALT-0022",
+      "milliseconds": 7.457041,
+      "edges": 5
+    },
+    {
+      "setup": "warm",
+      "alertId": "ALT-0021",
+      "milliseconds": 7.927875,
+      "edges": 5
+    },
+    {
+      "setup": "warm",
+      "alertId": "ALT-001E",
+      "milliseconds": 7.795833,
+      "edges": 5
+    },
+    {
+      "setup": "warm",
+      "alertId": "ALT-0020",
+      "milliseconds": 7.662292,
+      "edges": 5
+    },
+    {
+      "setup": "warm",
+      "alertId": "ALT-001B",
+      "milliseconds": 7.449791,
+      "edges": 5
+    },
+    {
+      "setup": "warm",
+      "alertId": "ALT-001B",
+      "milliseconds": 7.488625,
+      "edges": 5
+    },
+    {
+      "setup": "warm",
+      "alertId": "ALT-001D",
+      "milliseconds": 7.556458,
+      "edges": 5
+    },
+    {
+      "setup": "warm",
+      "alertId": "ALT-0020",
+      "milliseconds": 7.698542,
+      "edges": 5
+    },
+    {
+      "setup": "warm",
+      "alertId": "ALT-0020",
+      "milliseconds": 7.510708,
+      "edges": 5
+    },
+    {
+      "setup": "warm",
+      "alertId": "ALT-0021",
+      "milliseconds": 7.483333,
+      "edges": 5
+    },
+    {
+      "setup": "warm",
+      "alertId": "ALT-0021",
+      "milliseconds": 7.377625,
+      "edges": 5
+    },
+    {
+      "setup": "warm",
+      "alertId": "ALT-001E",
+      "milliseconds": 7.380583,
+      "edges": 5
+    },
+    {
+      "setup": "warm",
+      "alertId": "ALT-001F",
+      "milliseconds": 7.632666,
+      "edges": 5
+    },
+    {
+      "setup": "warm",
+      "alertId": "ALT-001D",
+      "milliseconds": 8.24375,
+      "edges": 5
+    },
+    {
+      "setup": "warm",
+      "alertId": "ALT-0022",
+      "milliseconds": 8.22525,
+      "edges": 5
+    },
+    {
+      "setup": "warm",
+      "alertId": "ALT-0021",
+      "milliseconds": 7.324208,
+      "edges": 5
+    },
+    {
+      "setup": "warm",
+      "alertId": "ALT-001C",
+      "milliseconds": 7.375291,
+      "edges": 5
+    },
+    {
+      "setup": "warm",
+      "alertId": "ALT-001E",
+      "milliseconds": 7.581709,
+      "edges": 5
+    },
+    {
+      "setup": "cold_connection",
+      "alertId": "ALT-001C",
+      "milliseconds": 13.662333,
+      "edges": 5
+    },
+    {
+      "setup": "cold_connection",
+      "alertId": "ALT-001B",
+      "milliseconds": 13.871916,
+      "edges": 5
+    },
+    {
+      "setup": "cold_connection",
+      "alertId": "ALT-0020",
+      "milliseconds": 13.758584,
+      "edges": 5
+    },
+    {
+      "setup": "cold_connection",
+      "alertId": "ALT-001D",
+      "milliseconds": 13.358541,
+      "edges": 5
+    },
+    {
+      "setup": "cold_connection",
+      "alertId": "ALT-0023",
+      "milliseconds": 13.430125,
+      "edges": 5
+    },
+    {
+      "setup": "cold_connection",
+      "alertId": "ALT-001F",
+      "milliseconds": 13.393209,
+      "edges": 5
+    },
+    {
+      "setup": "cold_connection",
+      "alertId": "ALT-0022",
+      "milliseconds": 13.784167,
+      "edges": 5
+    },
+    {
+      "setup": "cold_connection",
+      "alertId": "ALT-0021",
+      "milliseconds": 13.716167,
+      "edges": 5
+    },
+    {
+      "setup": "cold_connection",
+      "alertId": "ALT-001E",
+      "milliseconds": 13.730708,
+      "edges": 5
+    },
+    {
+      "setup": "cold_connection",
+      "alertId": "ALT-0020",
+      "milliseconds": 14.366375,
+      "edges": 5
+    },
+    {
+      "setup": "cold_connection",
+      "alertId": "ALT-001B",
+      "milliseconds": 14.642833,
+      "edges": 5
+    },
+    {
+      "setup": "cold_connection",
+      "alertId": "ALT-001B",
+      "milliseconds": 13.476708,
+      "edges": 5
+    },
+    {
+      "setup": "cold_connection",
+      "alertId": "ALT-001D",
+      "milliseconds": 13.704084,
+      "edges": 5
+    },
+    {
+      "setup": "cold_connection",
+      "alertId": "ALT-0020",
+      "milliseconds": 14.371041,
+      "edges": 5
+    },
+    {
+      "setup": "cold_connection",
+      "alertId": "ALT-0020",
+      "milliseconds": 14.814375,
+      "edges": 5
+    },
+    {
+      "setup": "cold_connection",
+      "alertId": "ALT-0021",
+      "milliseconds": 13.224209,
+      "edges": 5
+    },
+    {
+      "setup": "cold_connection",
+      "alertId": "ALT-0021",
+      "milliseconds": 13.510666,
+      "edges": 5
+    },
+    {
+      "setup": "cold_connection",
+      "alertId": "ALT-001E",
+      "milliseconds": 13.697666,
+      "edges": 5
+    },
+    {
+      "setup": "cold_connection",
+      "alertId": "ALT-001F",
+      "milliseconds": 14.614458,
+      "edges": 5
+    },
+    {
+      "setup": "cold_connection",
+      "alertId": "ALT-001D",
+      "milliseconds": 13.488708,
+      "edges": 5
+    },
+    {
+      "setup": "cold_connection",
+      "alertId": "ALT-0022",
+      "milliseconds": 13.3175,
+      "edges": 5
+    },
+    {
+      "setup": "cold_connection",
+      "alertId": "ALT-0021",
+      "milliseconds": 13.61875,
+      "edges": 5
+    },
+    {
+      "setup": "cold_connection",
+      "alertId": "ALT-001C",
+      "milliseconds": 13.603375,
+      "edges": 5
+    },
+    {
+      "setup": "cold_connection",
+      "alertId": "ALT-001E",
+      "milliseconds": 13.469,
+      "edges": 5
+    }
+  ]
+}

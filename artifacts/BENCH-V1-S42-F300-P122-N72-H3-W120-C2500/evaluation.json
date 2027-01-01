@@ -1,0 +1,2174 @@
+{
+  "runId": "BENCH-V1-S42-F300-P122-N72-H3-W120-C2500",
+  "datasetVersion": "SIM-V1-42-300-122",
+  "modelVersion": "lgbm-graph-v1",
+  "lightgbmVersion": "4.6.0",
+  "baselineVersion": "amount-velocity-v1",
+  "thresholdVersion": "score-gte-v1",
+  "defaultThreshold": 0.5,
+  "config": {
+    "seed": 42,
+    "families": 300,
+    "payments_per_family": 122,
+    "samples": 72,
+    "horizon_minutes": 120,
+    "max_hops": 3,
+    "review_fraction": 0.25
+  },
+  "eligibility": {
+    "candidateAlerts": 300,
+    "eligibleAlerts": 300,
+    "excluded": {},
+    "duplicatesRemoved": 43,
+    "connectedComponentsDisjoint": true,
+    "chronologicalBoundary": true,
+    "connectedFamilyIntegrity": true,
+    "labelAndIdentifiersInFeatureMatrix": false,
+    "featureWindow": "24 hours before the alert seed in stable order, received at or before alert cutoff",
+    "support": {
+      "train": {
+        "alerts": 165,
+        "positive": 45,
+        "knownLinkedBenign": 44,
+        "families": 165
+      },
+      "validation": {
+        "alerts": 60,
+        "positive": 21,
+        "knownLinkedBenign": 11,
+        "families": 60
+      },
+      "test": {
+        "alerts": 75,
+        "positive": 29,
+        "knownLinkedBenign": 16,
+        "families": 75
+      }
+    }
+  },
+  "comparison": {
+    "capacity": 19,
+    "fixedCapacity": {
+      "baseline": {
+        "precision": 0.5263157894736842,
+        "recall": 0.3448275862068966,
+        "alertsReviewed": 19,
+        "coveredPositiveFamilies": 10,
+        "positiveFamilies": 29,
+        "caseFamilyCoverage": 0.3448275862068966,
+        "tp": 10,
+        "fp": 9,
+        "fn": 19,
+        "tn": 37
+      },
+      "model": {
+        "precision": 1.0,
+        "recall": 0.6551724137931034,
+        "alertsReviewed": 19,
+        "coveredPositiveFamilies": 19,
+        "positiveFamilies": 29,
+        "caseFamilyCoverage": 0.6551724137931034,
+        "tp": 19,
+        "fp": 0,
+        "fn": 10,
+        "tn": 46
+      }
+    },
+    "matchedRecall": {
+      "target": 0.3448275862068966,
+      "baseline": {
+        "precision": 0.5882352941176471,
+        "recall": 0.3448275862068966,
+        "alertsReviewed": 17,
+        "coveredPositiveFamilies": 10,
+        "positiveFamilies": 29,
+        "caseFamilyCoverage": 0.3448275862068966,
+        "tp": 10,
+        "fp": 7,
+        "fn": 19,
+        "tn": 39,
+        "exact": true,
+        "threshold": 0.793486
+      },
+      "model": {
+        "precision": 1.0,
+        "recall": 0.3448275862068966,
+        "alertsReviewed": 10,
+        "coveredPositiveFamilies": 10,
+        "positiveFamilies": 29,
+        "caseFamilyCoverage": 0.3448275862068966,
+        "tp": 10,
+        "fp": 0,
+        "fn": 19,
+        "tn": 46,
+        "exact": true,
+        "threshold": 0.9728151976349543
+      }
+    }
+  },
+  "alerts": [
+    {
+      "alertId": "ALT-0104",
+      "family": "FAM-0104",
+      "label": 0,
+      "knownLinkedBenign": false,
+      "eventId": "EV-0104-0081",
+      "asOf": "2026-03-06T04:35:20+00:00",
+      "split": "test",
+      "component": "AC-0104-00",
+      "baseline": 0.7406090000000001,
+      "baselineComponents": {
+        "amount_rupees": 0.190609,
+        "recipient_out_count": 0.55
+      },
+      "model": 0.008945153718775972,
+      "contributions": {
+        "amount_rupees": 0.013018891754219247,
+        "recipient_out_count": -0.779996476908531,
+        "recipient_in_count": -0.018244563144256223,
+        "recipient_unique_out": 0.005270943494529092,
+        "recipient_reciprocal_degree": -0.01787867259630705,
+        "sender_recipient_prior": -1.6179149615243704,
+        "two_hop_degree": 0.031847848441271275,
+        "outbound_density": -0.042167524865616146,
+        "intercept": -2.281593460134385
+      }
+    },
+    {
+      "alertId": "ALT-0118",
+      "family": "FAM-0118",
+      "label": 0,
+      "knownLinkedBenign": false,
+      "eventId": "EV-0118-0081",
+      "asOf": "2026-03-06T04:35:20+00:00",
+      "split": "test",
+      "component": "AC-0118-00",
+      "baseline": 0.62102,
+      "baselineComponents": {
+        "amount_rupees": 0.07102,
+        "recipient_out_count": 0.55
+      },
+      "model": 0.008647017656469323,
+      "contributions": {
+        "amount_rupees": -0.013595923403801396,
+        "recipient_out_count": -0.9960468968941272,
+        "recipient_in_count": -0.01898400900210353,
+        "recipient_unique_out": 0.005270943494529092,
+        "recipient_reciprocal_degree": 0.05761101483612506,
+        "sender_recipient_prior": -1.4841981695231201,
+        "two_hop_degree": 0.031847848441271275,
+        "outbound_density": -0.04216752486561611,
+        "intercept": -2.281593460134385
+      }
+    },
+    {
+      "alertId": "ALT-00F0",
+      "family": "FAM-00F0",
+      "label": 1,
+      "knownLinkedBenign": false,
+      "eventId": "EV-00F0-0081",
+      "asOf": "2026-03-06T04:36:22+00:00",
+      "split": "test",
+      "component": "AC-00F0-00",
+      "baseline": 0.730615,
+      "baselineComponents": {
+        "amount_rupees": 0.18061500000000003,
+        "recipient_out_count": 0.55
+      },
+      "model": 0.0986877636186867,
+      "contributions": {
+        "amount_rupees": 0.008583892193412854,
+        "recipient_out_count": 1.043750334922257,
+        "recipient_in_count": 0.1935628923326208,
+        "recipient_unique_out": 0.007156669606034857,
+        "recipient_reciprocal_degree": -0.6475572712213028,
+        "sender_recipient_prior": -0.5304127956531313,
+        "two_hop_degree": 0.03572432620377609,
+        "outbound_density": -0.04110536682913862,
+        "intercept": -2.281593460134385
+      }
+    },
+    {
+      "alertId": "ALT-00F1",
+      "family": "FAM-00F1",
+      "label": 1,
+      "knownLinkedBenign": false,
+      "eventId": "EV-00F1-0081",
+      "asOf": "2026-03-07T04:35:10+00:00",
+      "split": "test",
+      "component": "AC-00F1-00",
+      "baseline": 0.777286,
+      "baselineComponents": {
+        "amount_rupees": 0.227286,
+        "recipient_out_count": 0.55
+      },
+      "model": 0.9546139323512266,
+      "contributions": {
+        "amount_rupees": 0.011852764243734912,
+        "recipient_out_count": 0.4180848060237759,
+        "recipient_in_count": 0.0848382589004537,
+        "recipient_unique_out": -0.002655460829774084,
+        "recipient_reciprocal_degree": -0.09187793760905576,
+        "sender_recipient_prior": 4.661043576264623,
+        "two_hop_degree": -0.03967889030731852,
+        "outbound_density": 0.28608816490872396,
+        "intercept": -2.281593460134385
+      }
+    },
+    {
+      "alertId": "ALT-0105",
+      "family": "FAM-0105",
+      "label": 0,
+      "knownLinkedBenign": false,
+      "eventId": "EV-0105-0081",
+      "asOf": "2026-03-07T04:35:10+00:00",
+      "split": "test",
+      "component": "AC-0105-00",
+      "baseline": 0.25700500000000004,
+      "baselineComponents": {
+        "amount_rupees": 0.119505,
+        "recipient_out_count": 0.1375
+      },
+      "model": 0.00864701765646931,
+      "contributions": {
+        "amount_rupees": -0.013595923403802293,
+        "recipient_out_count": -0.9937927279879357,
+        "recipient_in_count": -0.019029145564644606,
+        "recipient_unique_out": -0.0029696394849936286,
+        "recipient_reciprocal_degree": 0.05761101483612506,
+        "sender_recipient_prior": -1.4670406216108662,
+        "two_hop_degree": 0.02196285810487955,
+        "outbound_density": -0.04340853180560567,
+        "intercept": -2.281593460134385
+      }
+    },
+    {
+      "alertId": "ALT-0119",
+      "family": "FAM-0119",
+      "label": 1,
+      "knownLinkedBenign": false,
+      "eventId": "EV-0119-0081",
+      "asOf": "2026-03-07T04:36:22+00:00",
+      "split": "test",
+      "component": "AC-0119-00",
+      "baseline": 0.777389,
+      "baselineComponents": {
+        "amount_rupees": 0.22738899999999998,
+        "recipient_out_count": 0.55
+      },
+      "model": 0.020240316151229964,
+      "contributions": {
+        "amount_rupees": 0.01147034592781143,
+        "recipient_out_count": 0.8813874955294217,
+        "recipient_in_count": 0.18833651164227225,
+        "recipient_unique_out": -0.001246208296906505,
+        "recipient_reciprocal_degree": -0.6475572712213028,
+        "sender_recipient_prior": -1.9537709056661028,
+        "two_hop_degree": -0.02309770701317669,
+        "outbound_density": -0.05355965738096152,
+        "intercept": -2.281593460134385
+      }
+    },
+    {
+      "alertId": "ALT-0106",
+      "family": "FAM-0106",
+      "label": 0,
+      "knownLinkedBenign": false,
+      "eventId": "EV-0106-0081",
+      "asOf": "2026-03-08T04:35:20+00:00",
+      "split": "test",
+      "component": "AC-0106-00",
+      "baseline": 0.666652,
+      "baselineComponents": {
+        "amount_rupees": 0.116652,
+        "recipient_out_count": 0.55
+      },
+      "model": 0.008923503816131804,
+      "contributions": {
+        "amount_rupees": -0.016793800261984113,
+        "recipient_out_count": -0.919137184208559,
+        "recipient_in_count": -0.014843205025432973,
+        "recipient_unique_out": 0.005270943494529092,
+        "recipient_reciprocal_degree": -0.06777854921403564,
+        "sender_recipient_prior": -1.4153988359729404,
+        "two_hop_degree": 0.04233856789902244,
+        "outbound_density": -0.042167524865616146,
+        "intercept": -2.281593460134385
+      }
+    },
+    {
+      "alertId": "ALT-011A",
+      "family": "FAM-011A",
+      "label": 0,
+      "knownLinkedBenign": false,
+      "eventId": "EV-011A-0081",
+      "asOf": "2026-03-08T04:35:20+00:00",
+      "split": "test",
+      "component": "AC-011A-00",
+      "baseline": 0.853461,
+      "baselineComponents": {
+        "amount_rupees": 0.30346100000000004,
+        "recipient_out_count": 0.55
+      },
+      "model": 0.025152408865651017,
+      "contributions": {
+        "amount_rupees": 0.014423844213589757,
+        "recipient_out_count": -0.2856153853562498,
+        "recipient_in_count": 0.06286685431628318,
+        "recipient_unique_out": -0.0029696394849936286,
+        "recipient_reciprocal_degree": -0.06054933968122834,
+        "sender_recipient_prior": -1.8175786839281898,
+        "two_hop_degree": -0.045271524940788295,
+        "outbound_density": 0.7589598649076456,
+        "intercept": -2.281593460134385
+      }
+    },
+    {
+      "alertId": "ALT-00F2",
+      "family": "FAM-00F2",
+      "label": 1,
+      "knownLinkedBenign": false,
+      "eventId": "EV-00F2-0081",
+      "asOf": "2026-03-08T04:36:22+00:00",
+      "split": "test",
+      "component": "AC-00F2-00",
+      "baseline": 0.675918,
+      "baselineComponents": {
+        "amount_rupees": 0.125918,
+        "recipient_out_count": 0.55
+      },
+      "model": 0.966728694675628,
+      "contributions": {
+        "amount_rupees": -0.02022008171385044,
+        "recipient_out_count": 0.8285306897272425,
+        "recipient_in_count": 0.10455479495776285,
+        "recipient_unique_out": -0.0019716971763256825,
+        "recipient_reciprocal_degree": -0.05434089257179504,
+        "sender_recipient_prior": 4.53973633069489,
+        "two_hop_degree": -0.03156128007561372,
+        "outbound_density": 0.28608816490872396,
+        "intercept": -2.281593460134385
+      }
+    },
+    {
+      "alertId": "ALT-00F3",
+      "family": "FAM-00F3",
+      "label": 0,
+      "knownLinkedBenign": false,
+      "eventId": "EV-00F3-0081",
+      "asOf": "2026-03-09T04:35:10+00:00",
+      "split": "test",
+      "component": "AC-00F3-00",
+      "baseline": 0.733639,
+      "baselineComponents": {
+        "amount_rupees": 0.18363900000000002,
+        "recipient_out_count": 0.55
+      },
+      "model": 0.01133896359074352,
+      "contributions": {
+        "amount_rupees": 0.01040068340541451,
+        "recipient_out_count": -0.3128878484861,
+        "recipient_in_count": 0.1414413512371672,
+        "recipient_unique_out": 0.005270943494529092,
+        "recipient_reciprocal_degree": -0.11044921629895692,
+        "sender_recipient_prior": -1.8332007776746528,
+        "two_hop_degree": -0.035662545567613925,
+        "outbound_density": -0.051425769181910705,
+        "intercept": -2.281593460134385
+      }
+    },
+    {
+      "alertId": "ALT-011B",
+      "family": "FAM-011B",
+      "label": 0,
+      "knownLinkedBenign": false,
+      "eventId": "EV-011B-0081",
+      "asOf": "2026-03-09T04:35:10+00:00",
+      "split": "test",
+      "component": "AC-011B-00",
+      "baseline": 0.7989160000000001,
+      "baselineComponents": {
+        "amount_rupees": 0.248916,
+        "recipient_out_count": 0.55
+      },
+      "model": 0.008683655834383812,
+      "contributions": {
+        "amount_rupees": 0.014911606791280643,
+        "recipient_out_count": -0.3932564497657639,
+        "recipient_in_count": -0.09569663238843668,
+        "recipient_unique_out": 0.005270943494529092,
+        "recipient_reciprocal_degree": -0.0673786347954555,
+        "sender_recipient_prior": -1.7740671104269286,
+        "two_hop_degree": -0.09724534832905823,
+        "outbound_density": -0.048535995878792225,
+        "intercept": -2.281593460134385
+      }
+    },
+    {
+      "alertId": "ALT-0107",
+      "family": "FAM-0107",
+      "label": 0,
+      "knownLinkedBenign": false,
+      "eventId": "EV-0107-0081",
+      "asOf": "2026-03-09T04:36:22+00:00",
+      "split": "test",
+      "component": "AC-0107-00",
+      "baseline": 0.763267,
+      "baselineComponents": {
+        "amount_rupees": 0.213267,
+        "recipient_out_count": 0.55
+      },
+      "model": 0.008923503816131804,
+      "contributions": {
+        "amount_rupees": 0.013551871230582883,
+        "recipient_out_count": -0.9327272337864778,
+        "recipient_in_count": -0.020985556115051724,
+        "recipient_unique_out": 0.005270943494529092,
+        "recipient_reciprocal_degree": -0.037567132647786466,
+        "sender_recipient_prior": -1.4562235233642196,
+        "two_hop_degree": 0.04233856789902244,
+        "outbound_density": -0.042167524865616146,
+        "intercept": -2.281593460134385
+      }
+    },
+    {
+      "alertId": "ALT-00F4",
+      "family": "FAM-00F4",
+      "label": 1,
+      "knownLinkedBenign": false,
+      "eventId": "EV-00F4-0081",
+      "asOf": "2026-03-10T04:35:10+00:00",
+      "split": "test",
+      "component": "AC-00F4-00",
+      "baseline": 0.6459790000000001,
+      "baselineComponents": {
+        "amount_rupees": 0.095979,
+        "recipient_out_count": 0.55
+      },
+      "model": 0.9772800322933414,
+      "contributions": {
+        "amount_rupees": -0.02022008171385045,
+        "recipient_out_count": 0.9569709359572353,
+        "recipient_in_count": -0.0431709490426618,
+        "recipient_unique_out": -0.0019716971763256825,
+        "recipient_reciprocal_degree": -0.10890640107235322,
+        "sender_recipient_prior": 5.32053981580556,
+        "two_hop_degree": -0.03095909780103314,
+        "outbound_density": -0.029160001677947772,
+        "intercept": -2.281593460134385
+      }
+    },
+    {
+      "alertId": "ALT-011C",
+      "family": "FAM-011C",
+      "label": 0,
+      "knownLinkedBenign": true,
+      "eventId": "EV-011C-0081",
+      "asOf": "2026-03-10T04:35:20+00:00",
+      "split": "test",
+      "component": "AC-011C-00",
+      "baseline": 0.78225,
+      "baselineComponents": {
+        "amount_rupees": 0.23224999999999998,
+        "recipient_out_count": 0.55
+      },
+      "model": 0.009210260501634556,
+      "contributions": {
+        "amount_rupees": 0.005915728435482177,
+        "recipient_out_count": 0.19762193547610882,
+        "recipient_in_count": -0.010239994291183545,
+        "recipient_unique_out": -0.001246208296906505,
+        "recipient_reciprocal_degree": -0.04110341260800966,
+        "sender_recipient_prior": -2.495223289174243,
+        "two_hop_degree": 0.009006450942887805,
+        "outbound_density": -0.061321957618486404,
+        "intercept": -2.281593460134385
+      }
+    },
+    {
+      "alertId": "ALT-0108",
+      "family": "FAM-0108",
+      "label": 0,
+      "knownLinkedBenign": false,
+      "eventId": "EV-0108-0081",
+      "asOf": "2026-03-10T04:36:22+00:00",
+      "split": "test",
+      "component": "AC-0108-00",
+      "baseline": 0.6126436666666667,
+      "baselineComponents": {
+        "amount_rupees": 0.108477,
+        "recipient_out_count": 0.5041666666666667
+      },
+      "model": 0.008945153718775972,
+      "contributions": {
+        "amount_rupees": -0.013595923403802293,
+        "recipient_out_count": -0.7951005102489309,
+        "recipient_in_count": -0.015778154994443492,
+        "recipient_unique_out": 0.005270943494529092,
+        "recipient_reciprocal_degree": -0.014841546063192032,
+        "sender_recipient_prior": -1.5804586407688868,
+        "two_hop_degree": 0.031847848441271275,
+        "outbound_density": -0.04340853180560567,
+        "intercept": -2.281593460134385
+      }
+    },
+    {
+      "alertId": "ALT-00F5",
+      "family": "FAM-00F5",
+      "label": 0,
+      "knownLinkedBenign": false,
+      "eventId": "EV-00F5-0081",
+      "asOf": "2026-03-11T04:35:04+00:00",
+      "split": "test",
+      "component": "AC-00F5-00",
+      "baseline": 0.666626,
+      "baselineComponents": {
+        "amount_rupees": 0.11662600000000001,
+        "recipient_out_count": 0.55
+      },
+      "model": 0.008945153718775972,
+      "contributions": {
+        "amount_rupees": -0.013595923403802293,
+        "recipient_out_count": -0.798165710617727,
+        "recipient_in_count": -0.01623696053698108,
+        "recipient_unique_out": 0.005270943494529092,
+        "recipient_reciprocal_degree": -0.014841546063192053,
+        "sender_recipient_prior": -1.5525484778887337,
+        "two_hop_degree": 0.02196285810487955,
+        "outbound_density": -0.05790969843803321,
+        "intercept": -2.281593460134385
+      }
+    },
+    {
+      "alertId": "ALT-0109",
+      "family": "FAM-0109",
+      "label": 0,
+      "knownLinkedBenign": false,
+      "eventId": "EV-0109-0081",
+      "asOf": "2026-03-11T04:35:04+00:00",
+      "split": "test",
+      "component": "AC-0109-00",
+      "baseline": 0.5371643333333334,
+      "baselineComponents": {
+        "amount_rupees": 0.07883099999999998,
+        "recipient_out_count": 0.45833333333333337
+      },
+      "model": 0.008945153718775972,
+      "contributions": {
+        "amount_rupees": -0.013595923403802293,
+        "recipient_out_count": -0.7955141792289275,
+        "recipient_in_count": -0.016191823974440005,
+        "recipient_unique_out": 0.005270943494529092,
+        "recipient_reciprocal_degree": -0.014841546063192032,
+        "sender_recipient_prior": -1.5808723097488833,
+        "two_hop_degree": 0.031847848441271275,
+        "outbound_density": -0.042167524865616146,
+        "intercept": -2.281593460134385
+      }
+    },
+    {
+      "alertId": "ALT-011D",
+      "family": "FAM-011D",
+      "label": 1,
+      "knownLinkedBenign": false,
+      "eventId": "EV-011D-0081",
+      "asOf": "2026-03-11T04:35:10+00:00",
+      "split": "test",
+      "component": "AC-011D-00",
+      "baseline": 0.896447,
+      "baselineComponents": {
+        "amount_rupees": 0.34644699999999995,
+        "recipient_out_count": 0.55
+      },
+      "model": 0.9772800322933414,
+      "contributions": {
+        "amount_rupees": 0.011852764243734815,
+        "recipient_out_count": 0.7008954843795399,
+        "recipient_in_count": 0.0040375441199289935,
+        "recipient_unique_out": -0.0019716971763256825,
+        "recipient_reciprocal_degree": 0.042684616141312824,
+        "sender_recipient_prior": 5.346345093323997,
+        "two_hop_degree": -0.03156128007561372,
+        "outbound_density": -0.029160001677947772,
+        "intercept": -2.281593460134385
+      }
+    },
+    {
+      "alertId": "ALT-00E1",
+      "family": "FAM-00E1",
+      "label": 1,
+      "knownLinkedBenign": false,
+      "eventId": "EV-00E1-0081",
+      "asOf": "2026-03-11T04:36:22+00:00",
+      "split": "test",
+      "component": "AC-00E1-00",
+      "baseline": 0.7504280000000001,
+      "baselineComponents": {
+        "amount_rupees": 0.200428,
+        "recipient_out_count": 0.55
+      },
+      "model": 0.9772800322933414,
+      "contributions": {
+        "amount_rupees": 0.011852764243734912,
+        "recipient_out_count": 0.7174081613685273,
+        "recipient_in_count": 0.0816614226086493,
+        "recipient_unique_out": -0.0019716971763256825,
+        "recipient_reciprocal_degree": 0.0162617730771747,
+        "sender_recipient_prior": 5.278631380910425,
+        "two_hop_degree": -0.03156128007561372,
+        "outbound_density": -0.029160001677947772,
+        "intercept": -2.281593460134385
+      }
+    },
+    {
+      "alertId": "ALT-00E2",
+      "family": "FAM-00E2",
+      "label": 0,
+      "knownLinkedBenign": true,
+      "eventId": "EV-00E2-0081",
+      "asOf": "2026-03-12T04:35:04+00:00",
+      "split": "test",
+      "component": "AC-00E2-00",
+      "baseline": 0.8348500000000001,
+      "baselineComponents": {
+        "amount_rupees": 0.28485,
+        "recipient_out_count": 0.55
+      },
+      "model": 0.009588929534036976,
+      "contributions": {
+        "amount_rupees": 0.00591572843548214,
+        "recipient_out_count": 0.23608003022119914,
+        "recipient_in_count": 0.11631211432706302,
+        "recipient_unique_out": -0.001246208296906505,
+        "recipient_reciprocal_degree": -0.09659648328964136,
+        "sender_recipient_prior": -2.5441758938248147,
+        "two_hop_degree": -0.018646990177715927,
+        "outbound_density": -0.05355965738096152,
+        "intercept": -2.281593460134385
+      }
+    },
+    {
+      "alertId": "ALT-011E",
+      "family": "FAM-011E",
+      "label": 0,
+      "knownLinkedBenign": true,
+      "eventId": "EV-011E-0081",
+      "asOf": "2026-03-12T04:35:04+00:00",
+      "split": "test",
+      "component": "AC-011E-00",
+      "baseline": 0.7078630000000001,
+      "baselineComponents": {
+        "amount_rupees": 0.15786300000000003,
+        "recipient_out_count": 0.55
+      },
+      "model": 0.009210260501634556,
+      "contributions": {
+        "amount_rupees": -0.0003318365248044351,
+        "recipient_out_count": 0.1946320632905541,
+        "recipient_in_count": -0.042394650164993546,
+        "recipient_unique_out": -0.001246208296906505,
+        "recipient_reciprocal_degree": -0.04110341260800966,
+        "sender_recipient_prior": -2.4267799373085683,
+        "two_hop_degree": -0.018044807903135344,
+        "outbound_density": -0.061321957618486404,
+        "intercept": -2.281593460134385
+      }
+    },
+    {
+      "alertId": "ALT-00F6",
+      "family": "FAM-00F6",
+      "label": 0,
+      "knownLinkedBenign": false,
+      "eventId": "EV-00F6-0081",
+      "asOf": "2026-03-12T04:35:10+00:00",
+      "split": "test",
+      "component": "AC-00F6-00",
+      "baseline": 0.760104,
+      "baselineComponents": {
+        "amount_rupees": 0.21010399999999999,
+        "recipient_out_count": 0.55
+      },
+      "model": 0.008945153718775972,
+      "contributions": {
+        "amount_rupees": 0.013018891754219247,
+        "recipient_out_count": -0.7747021635672332,
+        "recipient_in_count": -0.0182896997067973,
+        "recipient_unique_out": 0.005270943494529092,
+        "recipient_reciprocal_degree": -0.01787867259630705,
+        "sender_recipient_prior": -1.6120381410267457,
+        "two_hop_degree": 0.02196285810487955,
+        "outbound_density": -0.04340853180560567,
+        "intercept": -2.281593460134385
+      }
+    },
+    {
+      "alertId": "ALT-010A",
+      "family": "FAM-010A",
+      "label": 0,
+      "knownLinkedBenign": false,
+      "eventId": "EV-010A-0081",
+      "asOf": "2026-03-12T04:36:22+00:00",
+      "split": "test",
+      "component": "AC-010A-00",
+      "baseline": 0.7568680000000001,
+      "baselineComponents": {
+        "amount_rupees": 0.206868,
+        "recipient_out_count": 0.55
+      },
+      "model": 0.008945153718775972,
+      "contributions": {
+        "amount_rupees": 0.013018891754219247,
+        "recipient_out_count": -0.7936029057248617,
+        "recipient_in_count": -0.01783089416425971,
+        "recipient_unique_out": 0.005270943494529092,
+        "recipient_reciprocal_degree": -0.014841546063192032,
+        "sender_recipient_prior": -1.5920171546487336,
+        "two_hop_degree": 0.031847848441271275,
+        "outbound_density": -0.05790969843803321,
+        "intercept": -2.281593460134385
+      }
+    },
+    {
+      "alertId": "ALT-00F7",
+      "family": "FAM-00F7",
+      "label": 0,
+      "knownLinkedBenign": false,
+      "eventId": "EV-00F7-0081",
+      "asOf": "2026-03-13T04:35:04+00:00",
+      "split": "test",
+      "component": "AC-00F7-00",
+      "baseline": 0.7849170000000001,
+      "baselineComponents": {
+        "amount_rupees": 0.23491700000000001,
+        "recipient_out_count": 0.55
+      },
+      "model": 0.00864701765646931,
+      "contributions": {
+        "amount_rupees": 0.013018891754219247,
+        "recipient_out_count": -0.9813091342986628,
+        "recipient_in_count": -0.021081884734460828,
+        "recipient_unique_out": 0.005270943494529092,
+        "recipient_reciprocal_degree": 0.05761101483612506,
+        "sender_recipient_prior": -1.5123268742678675,
+        "two_hop_degree": 0.02196285810487955,
+        "outbound_density": -0.04340853180560567,
+        "intercept": -2.281593460134385
+      }
+    },
+    {
+      "alertId": "ALT-00E3",
+      "family": "FAM-00E3",
+      "label": 0,
+      "knownLinkedBenign": true,
+      "eventId": "EV-00E3-0081",
+      "asOf": "2026-03-13T04:35:10+00:00",
+      "split": "test",
+      "component": "AC-00E3-00",
+      "baseline": 0.846104,
+      "baselineComponents": {
+        "amount_rupees": 0.296104,
+        "recipient_out_count": 0.55
+      },
+      "model": 0.009210260501634556,
+      "contributions": {
+        "amount_rupees": 0.00591572843548214,
+        "recipient_out_count": 0.19150828081041082,
+        "recipient_in_count": -0.042394650164993546,
+        "recipient_unique_out": -0.001246208296906505,
+        "recipient_reciprocal_degree": -0.04110341260800966,
+        "sender_recipient_prior": -2.429903719788712,
+        "two_hop_degree": -0.018044807903135344,
+        "outbound_density": -0.061321957618486404,
+        "intercept": -2.281593460134385
+      }
+    },
+    {
+      "alertId": "ALT-010B",
+      "family": "FAM-010B",
+      "label": 0,
+      "knownLinkedBenign": true,
+      "eventId": "EV-010B-0081",
+      "asOf": "2026-03-13T04:35:10+00:00",
+      "split": "test",
+      "component": "AC-010B-00",
+      "baseline": 0.7649790000000001,
+      "baselineComponents": {
+        "amount_rupees": 0.214979,
+        "recipient_out_count": 0.55
+      },
+      "model": 0.009213785348957641,
+      "contributions": {
+        "amount_rupees": 0.005915728435482177,
+        "recipient_out_count": 0.069712213177402,
+        "recipient_in_count": -0.07900191974750838,
+        "recipient_unique_out": 0.0022207507327042077,
+        "recipient_reciprocal_degree": 0.09586027812129115,
+        "sender_recipient_prior": -2.4193071394094665,
+        "two_hop_degree": -0.018044807903135344,
+        "outbound_density": -0.05355965738096152,
+        "intercept": -2.281593460134385
+      }
+    },
+    {
+      "alertId": "ALT-011F",
+      "family": "FAM-011F",
+      "label": 0,
+      "knownLinkedBenign": false,
+      "eventId": "EV-011F-0081",
+      "asOf": "2026-03-13T04:35:10+00:00",
+      "split": "test",
+      "component": "AC-011F-00",
+      "baseline": 0.6712980000000001,
+      "baselineComponents": {
+        "amount_rupees": 0.12129800000000002,
+        "recipient_out_count": 0.55
+      },
+      "model": 0.008945153718775972,
+      "contributions": {
+        "amount_rupees": -0.013595923403802293,
+        "recipient_out_count": -0.7955141792289275,
+        "recipient_in_count": -0.016191823974440005,
+        "recipient_unique_out": 0.005270943494529092,
+        "recipient_reciprocal_degree": -0.014841546063192053,
+        "sender_recipient_prior": -1.5808723097488833,
+        "two_hop_degree": 0.031847848441271275,
+        "outbound_density": -0.042167524865616146,
+        "intercept": -2.281593460134385
+      }
+    },
+    {
+      "alertId": "ALT-00E4",
+      "family": "FAM-00E4",
+      "label": 1,
+      "knownLinkedBenign": false,
+      "eventId": "EV-00E4-0081",
+      "asOf": "2026-03-14T04:35:04+00:00",
+      "split": "test",
+      "component": "AC-00E4-00",
+      "baseline": 0.6689740000000001,
+      "baselineComponents": {
+        "amount_rupees": 0.118974,
+        "recipient_out_count": 0.55
+      },
+      "model": 0.008701765926333031,
+      "contributions": {
+        "amount_rupees": -0.01057679131977669,
+        "recipient_out_count": -0.042138704222193145,
+        "recipient_in_count": -0.05425020086318058,
+        "recipient_unique_out": 0.003451525308911331,
+        "recipient_reciprocal_degree": 0.08170867788905935,
+        "sender_recipient_prior": -2.414422440222202,
+        "two_hop_degree": 0.03639391676620242,
+        "outbound_density": -0.054061969713814426,
+        "intercept": -2.281593460134385
+      }
+    },
+    {
+      "alertId": "ALT-00F8",
+      "family": "FAM-00F8",
+      "label": 0,
+      "knownLinkedBenign": false,
+      "eventId": "EV-00F8-0081",
+      "asOf": "2026-03-14T04:35:04+00:00",
+      "split": "test",
+      "component": "AC-00F8-00",
+      "baseline": 0.7536450000000001,
+      "baselineComponents": {
+        "amount_rupees": 0.20364500000000002,
+        "recipient_out_count": 0.55
+      },
+      "model": 0.40455381486777486,
+      "contributions": {
+        "amount_rupees": 0.0850667823231003,
+        "recipient_out_count": -1.176390583019295,
+        "recipient_in_count": 0.18049640127713598,
+        "recipient_unique_out": -0.022566316269429235,
+        "recipient_reciprocal_degree": 0.1692348741597133,
+        "sender_recipient_prior": 2.7155163410687138,
+        "two_hop_degree": -0.30486569550952913,
+        "outbound_density": 0.2485754087212352,
+        "intercept": -2.281593460134385
+      }
+    },
+    {
+      "alertId": "ALT-0120",
+      "family": "FAM-0120",
+      "label": 0,
+      "knownLinkedBenign": false,
+      "eventId": "EV-0120-0081",
+      "asOf": "2026-03-14T04:35:04+00:00",
+      "split": "test",
+      "component": "AC-0120-00",
+      "baseline": 0.597381,
+      "baselineComponents": {
+        "amount_rupees": 0.047381,
+        "recipient_out_count": 0.55
+      },
+      "model": 0.00894515371877598,
+      "contributions": {
+        "amount_rupees": -0.013595923403801396,
+        "recipient_out_count": -0.7955141792289275,
+        "recipient_in_count": -0.016191823974440005,
+        "recipient_unique_out": 0.005270943494529092,
+        "recipient_reciprocal_degree": -0.014841546063192053,
+        "sender_recipient_prior": -1.580872309748883,
+        "two_hop_degree": 0.031847848441271275,
+        "outbound_density": -0.04216752486561611,
+        "intercept": -2.281593460134385
+      }
+    },
+    {
+      "alertId": "ALT-010C",
+      "family": "FAM-010C",
+      "label": 1,
+      "knownLinkedBenign": false,
+      "eventId": "EV-010C-0081",
+      "asOf": "2026-03-14T04:35:20+00:00",
+      "split": "test",
+      "component": "AC-010C-00",
+      "baseline": 0.768252,
+      "baselineComponents": {
+        "amount_rupees": 0.218252,
+        "recipient_out_count": 0.55
+      },
+      "model": 0.03133272498585446,
+      "contributions": {
+        "amount_rupees": 0.019978461705918996,
+        "recipient_out_count": -0.32093240643436,
+        "recipient_in_count": 0.21600322292763185,
+        "recipient_unique_out": 0.005270943494529092,
+        "recipient_reciprocal_degree": 0.24961545045375638,
+        "sender_recipient_prior": -1.4360548613068465,
+        "two_hop_degree": 0.16448822742050317,
+        "outbound_density": -0.04803368354593932,
+        "intercept": -2.281593460134385
+      }
+    },
+    {
+      "alertId": "ALT-00F9",
+      "family": "FAM-00F9",
+      "label": 0,
+      "knownLinkedBenign": false,
+      "eventId": "EV-00F9-0081",
+      "asOf": "2026-03-15T04:35:10+00:00",
+      "split": "test",
+      "component": "AC-00F9-00",
+      "baseline": 0.47765900000000006,
+      "baselineComponents": {
+        "amount_rupees": 0.065159,
+        "recipient_out_count": 0.41250000000000003
+      },
+      "model": 0.009407430149172228,
+      "contributions": {
+        "amount_rupees": -0.016793800261983217,
+        "recipient_out_count": -1.1779886749982993,
+        "recipient_in_count": -0.018882160179426496,
+        "recipient_unique_out": -0.0029696394849936286,
+        "recipient_reciprocal_degree": 0.11108298327046486,
+        "sender_recipient_prior": -1.2288376141502937,
+        "two_hop_degree": 0.01708856334925322,
+        "outbound_density": -0.057909698438033175,
+        "intercept": -2.281593460134385
+      }
+    },
+    {
+      "alertId": "ALT-010D",
+      "family": "FAM-010D",
+      "label": 0,
+      "knownLinkedBenign": false,
+      "eventId": "EV-010D-0081",
+      "asOf": "2026-03-15T04:35:10+00:00",
+      "split": "test",
+      "component": "AC-010D-00",
+      "baseline": 0.7393400000000001,
+      "baselineComponents": {
+        "amount_rupees": 0.18934,
+        "recipient_out_count": 0.55
+      },
+      "model": 0.012373280863728572,
+      "contributions": {
+        "amount_rupees": 0.013551871230582883,
+        "recipient_out_count": -1.0735021319422446,
+        "recipient_in_count": -0.02377774114271525,
+        "recipient_unique_out": 0.005270943494529092,
+        "recipient_reciprocal_degree": 0.1821686693086982,
+        "sender_recipient_prior": -1.2020546268646852,
+        "two_hop_degree": 0.04233856789902244,
+        "outbound_density": -0.042167524865616146,
+        "intercept": -2.281593460134385
+      }
+    },
+    {
+      "alertId": "ALT-00E5",
+      "family": "FAM-00E5",
+      "label": 0,
+      "knownLinkedBenign": false,
+      "eventId": "EV-00E5-0081",
+      "asOf": "2026-03-15T04:35:20+00:00",
+      "split": "test",
+      "component": "AC-00E5-00",
+      "baseline": 0.731568,
+      "baselineComponents": {
+        "amount_rupees": 0.181568,
+        "recipient_out_count": 0.55
+      },
+      "model": 0.009001772485706858,
+      "contributions": {
+        "amount_rupees": 0.003933737393166938,
+        "recipient_out_count": -0.2780033621521848,
+        "recipient_in_count": -0.037182794654478636,
+        "recipient_unique_out": 0.005270943494529092,
+        "recipient_reciprocal_degree": -0.01747875817772693,
+        "sender_recipient_prior": -2.099517908709399,
+        "two_hop_degree": 0.05181635387567541,
+        "outbound_density": -0.048535995878792225,
+        "intercept": -2.281593460134385
+      }
+    },
+    {
+      "alertId": "ALT-0121",
+      "family": "FAM-0121",
+      "label": 1,
+      "knownLinkedBenign": false,
+      "eventId": "EV-0121-0081",
+      "asOf": "2026-03-15T04:35:20+00:00",
+      "split": "test",
+      "component": "AC-0121-00",
+      "baseline": 0.83399,
+      "baselineComponents": {
+        "amount_rupees": 0.28399,
+        "recipient_out_count": 0.55
+      },
+      "model": 0.9699198940893522,
+      "contributions": {
+        "amount_rupees": 0.021506152686649613,
+        "recipient_out_count": 0.9605274417355455,
+        "recipient_in_count": 0.14967065630380028,
+        "recipient_unique_out": -0.0019716971763256825,
+        "recipient_reciprocal_degree": 0.03109859253836137,
+        "sender_recipient_prior": 4.672785616709364,
+        "two_hop_degree": -0.03435507811142297,
+        "outbound_density": -0.0443187599185162,
+        "intercept": -2.281593460134385
+      }
+    },
+    {
+      "alertId": "ALT-00E6",
+      "family": "FAM-00E6",
+      "label": 0,
+      "knownLinkedBenign": false,
+      "eventId": "EV-00E6-0081",
+      "asOf": "2026-03-16T04:35:10+00:00",
+      "split": "test",
+      "component": "AC-00E6-00",
+      "baseline": 0.6956070000000001,
+      "baselineComponents": {
+        "amount_rupees": 0.145607,
+        "recipient_out_count": 0.55
+      },
+      "model": 0.030779431042571567,
+      "contributions": {
+        "amount_rupees": -0.04959541192625297,
+        "recipient_out_count": -3.1147288208211608,
+        "recipient_in_count": -0.04909483620757076,
+        "recipient_unique_out": -0.022566316269429235,
+        "recipient_reciprocal_degree": 0.13832675826064303,
+        "sender_recipient_prior": 1.8497798127928091,
+        "two_hop_degree": 0.1418452489585656,
+        "outbound_density": -0.06201854239123575,
+        "intercept": -2.281593460134385
+      }
+    },
+    {
+      "alertId": "ALT-00FA",
+      "family": "FAM-00FA",
+      "label": 0,
+      "knownLinkedBenign": true,
+      "eventId": "EV-00FA-0081",
+      "asOf": "2026-03-16T04:35:10+00:00",
+      "split": "test",
+      "component": "AC-00FA-00",
+      "baseline": 0.806381,
+      "baselineComponents": {
+        "amount_rupees": 0.256381,
+        "recipient_out_count": 0.55
+      },
+      "model": 0.009210260501634556,
+      "contributions": {
+        "amount_rupees": 0.005915728435482177,
+        "recipient_out_count": 0.19150828081041082,
+        "recipient_in_count": -0.042394650164993546,
+        "recipient_unique_out": -0.001246208296906505,
+        "recipient_reciprocal_degree": -0.04110341260800966,
+        "sender_recipient_prior": -2.429903719788712,
+        "two_hop_degree": -0.018044807903135344,
+        "outbound_density": -0.061321957618486404,
+        "intercept": -2.281593460134385
+      }
+    },
+    {
+      "alertId": "ALT-0122",
+      "family": "FAM-0122",
+      "label": 0,
+      "knownLinkedBenign": false,
+      "eventId": "EV-0122-0081",
+      "asOf": "2026-03-16T04:35:10+00:00",
+      "split": "test",
+      "component": "AC-0122-00",
+      "baseline": 0.550147,
+      "baselineComponents": {
+        "amount_rupees": 0.137647,
+        "recipient_out_count": 0.41250000000000003
+      },
+      "model": 0.020428003545611195,
+      "contributions": {
+        "amount_rupees": -0.006203708865118372,
+        "recipient_out_count": -1.2074667406146753,
+        "recipient_in_count": 0.05872767879038641,
+        "recipient_unique_out": -0.015113566871759508,
+        "recipient_reciprocal_degree": -0.04835080264514324,
+        "sender_recipient_prior": -0.3628671501000182,
+        "two_hop_degree": 0.023731050189458758,
+        "outbound_density": -0.031072355351935154,
+        "intercept": -2.281593460134385
+      }
+    },
+    {
+      "alertId": "ALT-010E",
+      "family": "FAM-010E",
+      "label": 1,
+      "knownLinkedBenign": false,
+      "eventId": "EV-010E-0081",
+      "asOf": "2026-03-16T04:35:20+00:00",
+      "split": "test",
+      "component": "AC-010E-00",
+      "baseline": 0.8793690000000001,
+      "baselineComponents": {
+        "amount_rupees": 0.329369,
+        "recipient_out_count": 0.55
+      },
+      "model": 0.970207188628755,
+      "contributions": {
+        "amount_rupees": 0.011852764243734824,
+        "recipient_out_count": 0.7335691462164513,
+        "recipient_in_count": -0.0037041350406505154,
+        "recipient_unique_out": -0.0019716971763256825,
+        "recipient_reciprocal_degree": -0.06025791637198444,
+        "sender_recipient_prior": 4.83082092338541,
+        "two_hop_degree": -0.03156128007561372,
+        "outbound_density": 0.28608816490872396,
+        "intercept": -2.281593460134385
+      }
+    },
+    {
+      "alertId": "ALT-00E7",
+      "family": "FAM-00E7",
+      "label": 1,
+      "knownLinkedBenign": false,
+      "eventId": "EV-00E7-0081",
+      "asOf": "2026-03-17T04:35:04+00:00",
+      "split": "test",
+      "component": "AC-00E7-00",
+      "baseline": 0.84795,
+      "baselineComponents": {
+        "amount_rupees": 0.29795,
+        "recipient_out_count": 0.55
+      },
+      "model": 0.9614858715415271,
+      "contributions": {
+        "amount_rupees": 0.021506152686649613,
+        "recipient_out_count": 1.7590121180784661,
+        "recipient_in_count": 0.29132068316085524,
+        "recipient_unique_out": 0.008426275145018418,
+        "recipient_reciprocal_degree": 0.2127690577494271,
+        "sender_recipient_prior": 3.140348745178902,
+        "two_hop_degree": 0.07157185623629563,
+        "outbound_density": -0.0059067042879208794,
+        "intercept": -2.281593460134385
+      }
+    },
+    {
+      "alertId": "ALT-00FB",
+      "family": "FAM-00FB",
+      "label": 1,
+      "knownLinkedBenign": false,
+      "eventId": "EV-00FB-0081",
+      "asOf": "2026-03-17T04:35:04+00:00",
+      "split": "test",
+      "component": "AC-00FB-00",
+      "baseline": 0.7538670000000001,
+      "baselineComponents": {
+        "amount_rupees": 0.20386700000000002,
+        "recipient_out_count": 0.55
+      },
+      "model": 0.966728694675628,
+      "contributions": {
+        "amount_rupees": 0.011852764243734912,
+        "recipient_out_count": 0.7847399061461341,
+        "recipient_in_count": 0.10544162630970358,
+        "recipient_unique_out": -0.0019716971763256825,
+        "recipient_reciprocal_degree": -0.05434089257179504,
+        "sender_recipient_prior": 4.850983838518989,
+        "two_hop_degree": -0.03156128007561372,
+        "outbound_density": -0.014328236643792226,
+        "intercept": -2.281593460134385
+      }
+    },
+    {
+      "alertId": "ALT-0123",
+      "family": "FAM-0123",
+      "label": 0,
+      "knownLinkedBenign": true,
+      "eventId": "EV-0123-0081",
+      "asOf": "2026-03-17T04:35:10+00:00",
+      "split": "test",
+      "component": "AC-0123-00",
+      "baseline": 0.77029,
+      "baselineComponents": {
+        "amount_rupees": 0.22029,
+        "recipient_out_count": 0.55
+      },
+      "model": 0.018594307233482085,
+      "contributions": {
+        "amount_rupees": 0.01147034592781143,
+        "recipient_out_count": 0.2507022252395032,
+        "recipient_in_count": -0.22422902476157255,
+        "recipient_unique_out": -0.001246208296906505,
+        "recipient_reciprocal_degree": 0.251453947777185,
+        "sender_recipient_prior": -1.898210240825912,
+        "two_hop_degree": -0.020918380686123145,
+        "outbound_density": -0.05355965738096152,
+        "intercept": -2.281593460134385
+      }
+    },
+    {
+      "alertId": "ALT-010F",
+      "family": "FAM-010F",
+      "label": 1,
+      "knownLinkedBenign": false,
+      "eventId": "EV-010F-0081",
+      "asOf": "2026-03-17T04:35:20+00:00",
+      "split": "test",
+      "component": "AC-010F-00",
+      "baseline": 0.781344,
+      "baselineComponents": {
+        "amount_rupees": 0.231344,
+        "recipient_out_count": 0.55
+      },
+      "model": 0.9538353603245874,
+      "contributions": {
+        "amount_rupees": 0.02150615268664963,
+        "recipient_out_count": 1.0174624013645155,
+        "recipient_in_count": -0.03865519466307446,
+        "recipient_unique_out": 0.008426275145018418,
+        "recipient_reciprocal_degree": 0.04152955945445107,
+        "sender_recipient_prior": 4.19393606242963,
+        "two_hop_degree": 0.07157185623629563,
+        "outbound_density": -0.0059067042879208794,
+        "intercept": -2.281593460134385
+      }
+    },
+    {
+      "alertId": "ALT-00E8",
+      "family": "FAM-00E8",
+      "label": 0,
+      "knownLinkedBenign": true,
+      "eventId": "EV-00E8-0081",
+      "asOf": "2026-03-18T04:35:04+00:00",
+      "split": "test",
+      "component": "AC-00E8-00",
+      "baseline": 0.699299,
+      "baselineComponents": {
+        "amount_rupees": 0.149299,
+        "recipient_out_count": 0.55
+      },
+      "model": 0.009588929534036976,
+      "contributions": {
+        "amount_rupees": -0.0003318365248044351,
+        "recipient_out_count": 0.2406561349518396,
+        "recipient_in_count": 0.11606391293906512,
+        "recipient_unique_out": -0.001246208296906505,
+        "recipient_reciprocal_degree": -0.09659648328964136,
+        "sender_recipient_prior": -2.534493931969645,
+        "two_hop_degree": -0.018646990177715927,
+        "outbound_density": -0.061321957618486404,
+        "intercept": -2.281593460134385
+      }
+    },
+    {
+      "alertId": "ALT-0124",
+      "family": "FAM-0124",
+      "label": 0,
+      "knownLinkedBenign": true,
+      "eventId": "EV-0124-0081",
+      "asOf": "2026-03-18T04:35:20+00:00",
+      "split": "test",
+      "component": "AC-0124-00",
+      "baseline": 0.6181530000000001,
+      "baselineComponents": {
+        "amount_rupees": 0.06815299999999999,
+        "recipient_out_count": 0.55
+      },
+      "model": 0.009210260501634565,
+      "contributions": {
+        "amount_rupees": -0.016050762439285705,
+        "recipient_out_count": 0.19127479843908846,
+        "recipient_in_count": -0.043033280128936376,
+        "recipient_unique_out": -0.001246208296906505,
+        "recipient_reciprocal_degree": -0.04110341260800966,
+        "sender_recipient_prior": -2.4070651165786776,
+        "two_hop_degree": -0.018044807903135344,
+        "outbound_density": -0.06132195761848637,
+        "intercept": -2.281593460134385
+      }
+    },
+    {
+      "alertId": "ALT-00FC",
+      "family": "FAM-00FC",
+      "label": 0,
+      "knownLinkedBenign": true,
+      "eventId": "EV-00FC-0081",
+      "asOf": "2026-03-18T04:36:22+00:00",
+      "split": "test",
+      "component": "AC-00FC-00",
+      "baseline": 0.7796430000000001,
+      "baselineComponents": {
+        "amount_rupees": 0.22964299999999999,
+        "recipient_out_count": 0.55
+      },
+      "model": 0.009210260501634556,
+      "contributions": {
+        "amount_rupees": 0.005915728435482177,
+        "recipient_out_count": 0.19443613371080629,
+        "recipient_in_count": -0.009991792903185644,
+        "recipient_unique_out": 0.0022207507327042077,
+        "recipient_reciprocal_degree": -0.04110341260800966,
+        "sender_recipient_prior": -2.503514948064074,
+        "two_hop_degree": 0.009006450942887805,
+        "outbound_density": -0.05355965738096152,
+        "intercept": -2.281593460134385
+      }
+    },
+    {
+      "alertId": "ALT-0110",
+      "family": "FAM-0110",
+      "label": 1,
+      "knownLinkedBenign": false,
+      "eventId": "EV-0110-0081",
+      "asOf": "2026-03-18T04:36:22+00:00",
+      "split": "test",
+      "component": "AC-0110-00",
+      "baseline": 0.793486,
+      "baselineComponents": {
+        "amount_rupees": 0.243486,
+        "recipient_out_count": 0.55
+      },
+      "model": 0.9772800322933414,
+      "contributions": {
+        "amount_rupees": 0.011852764243734912,
+        "recipient_out_count": 0.8919745109667447,
+        "recipient_in_count": 0.0819096239966472,
+        "recipient_unique_out": 0.0034903562716877682,
+        "recipient_reciprocal_degree": -0.09338567892420935,
+        "sender_recipient_prior": 5.141840824176675,
+        "two_hop_degree": 0.01976835919113597,
+        "outbound_density": -0.014328236643792226,
+        "intercept": -2.281593460134385
+      }
+    },
+    {
+      "alertId": "ALT-0111",
+      "family": "FAM-0111",
+      "label": 1,
+      "knownLinkedBenign": false,
+      "eventId": "EV-0111-0081",
+      "asOf": "2026-03-19T04:35:10+00:00",
+      "split": "test",
+      "component": "AC-0111-00",
+      "baseline": 0.7357,
+      "baselineComponents": {
+        "amount_rupees": 0.1857,
+        "recipient_out_count": 0.55
+      },
+      "model": 0.9728151976349543,
+      "contributions": {
+        "amount_rupees": 0.011852764243734912,
+        "recipient_out_count": 1.3400709633790302,
+        "recipient_in_count": 0.10590043185224116,
+        "recipient_unique_out": 0.0034903562716877682,
+        "recipient_reciprocal_degree": 0.28505371308568156,
+        "sender_recipient_prior": 4.097630340557775,
+        "two_hop_degree": 0.029459180475418748,
+        "outbound_density": -0.014328236643792226,
+        "intercept": -2.281593460134385
+      }
+    },
+    {
+      "alertId": "ALT-00E9",
+      "family": "FAM-00E9",
+      "label": 0,
+      "knownLinkedBenign": true,
+      "eventId": "EV-00E9-0081",
+      "asOf": "2026-03-19T04:36:22+00:00",
+      "split": "test",
+      "component": "AC-00E9-00",
+      "baseline": 0.8085930000000001,
+      "baselineComponents": {
+        "amount_rupees": 0.258593,
+        "recipient_out_count": 0.55
+      },
+      "model": 0.009588929534036976,
+      "contributions": {
+        "amount_rupees": 0.00591572843548214,
+        "recipient_out_count": 0.2293230282248595,
+        "recipient_in_count": 0.11631211432706302,
+        "recipient_unique_out": 0.0022207507327042077,
+        "recipient_reciprocal_degree": -0.0965964832896414,
+        "sender_recipient_prior": -2.568539291978689,
+        "two_hop_degree": 0.009006450942887805,
+        "outbound_density": -0.05355965738096152,
+        "intercept": -2.281593460134385
+      }
+    },
+    {
+      "alertId": "ALT-00FD",
+      "family": "FAM-00FD",
+      "label": 1,
+      "knownLinkedBenign": false,
+      "eventId": "EV-00FD-0081",
+      "asOf": "2026-03-19T04:36:22+00:00",
+      "split": "test",
+      "component": "AC-00FD-00",
+      "baseline": 0.81259,
+      "baselineComponents": {
+        "amount_rupees": 0.26259,
+        "recipient_out_count": 0.55
+      },
+      "model": 0.966728694675628,
+      "contributions": {
+        "amount_rupees": 0.01185276424373491,
+        "recipient_out_count": 1.3939981757703217,
+        "recipient_in_count": -0.0037041350406505154,
+        "recipient_unique_out": -0.0019716971763256825,
+        "recipient_reciprocal_degree": 0.1930813998787426,
+        "sender_recipient_prior": 3.8030326362420994,
+        "two_hop_degree": -0.03156128007561372,
+        "outbound_density": 0.28608816490872396,
+        "intercept": -2.281593460134385
+      }
+    },
+    {
+      "alertId": "ALT-0125",
+      "family": "FAM-0125",
+      "label": 0,
+      "knownLinkedBenign": false,
+      "eventId": "EV-0125-0081",
+      "asOf": "2026-03-19T04:36:22+00:00",
+      "split": "test",
+      "component": "AC-0125-00",
+      "baseline": 0.6455110000000001,
+      "baselineComponents": {
+        "amount_rupees": 0.095511,
+        "recipient_out_count": 0.55
+      },
+      "model": 0.008925715404490999,
+      "contributions": {
+        "amount_rupees": -0.0226436584425734,
+        "recipient_out_count": -1.0012964663102297,
+        "recipient_in_count": 0.05839527098447541,
+        "recipient_unique_out": 0.005270943494529092,
+        "recipient_reciprocal_degree": -0.04835080264514324,
+        "sender_recipient_prior": -1.4037407902665844,
+        "two_hop_degree": 0.04233856789902244,
+        "outbound_density": -0.058232613509152945,
+        "intercept": -2.281593460134385
+      }
+    },
+    {
+      "alertId": "ALT-00EA",
+      "family": "FAM-00EA",
+      "label": 1,
+      "knownLinkedBenign": false,
+      "eventId": "EV-00EA-0081",
+      "asOf": "2026-03-20T04:35:04+00:00",
+      "split": "test",
+      "component": "AC-00EA-00",
+      "baseline": 0.79046,
+      "baselineComponents": {
+        "amount_rupees": 0.24046,
+        "recipient_out_count": 0.55
+      },
+      "model": 0.9772800322933414,
+      "contributions": {
+        "amount_rupees": 0.011852764243734912,
+        "recipient_out_count": 0.8919530802741934,
+        "recipient_in_count": 0.0816614226086493,
+        "recipient_unique_out": 0.0034903562716877682,
+        "recipient_reciprocal_degree": -0.10822249838539587,
+        "sender_recipient_prior": 5.1603393613543815,
+        "two_hop_degree": 0.01976835919113597,
+        "outbound_density": -0.017720322279763612,
+        "intercept": -2.281593460134385
+      }
+    },
+    {
+      "alertId": "ALT-00FE",
+      "family": "FAM-00FE",
+      "label": 0,
+      "knownLinkedBenign": true,
+      "eventId": "EV-00FE-0081",
+      "asOf": "2026-03-20T04:35:04+00:00",
+      "split": "test",
+      "component": "AC-00FE-00",
+      "baseline": 0.788146,
+      "baselineComponents": {
+        "amount_rupees": 0.238146,
+        "recipient_out_count": 0.55
+      },
+      "model": 0.05104383710929585,
+      "contributions": {
+        "amount_rupees": 0.011470345927811463,
+        "recipient_out_count": 0.2863585707932204,
+        "recipient_in_count": -0.22447722614957044,
+        "recipient_unique_out": -0.001246208296906505,
+        "recipient_reciprocal_degree": 0.251453947777185,
+        "sender_recipient_prior": -1.70638606004442,
+        "two_hop_degree": -0.020918380686123145,
+        "outbound_density": 0.7626606809043622,
+        "intercept": -2.281593460134385
+      }
+    },
+    {
+      "alertId": "ALT-0126",
+      "family": "FAM-0126",
+      "label": 1,
+      "knownLinkedBenign": false,
+      "eventId": "EV-0126-0081",
+      "asOf": "2026-03-20T04:35:04+00:00",
+      "split": "test",
+      "component": "AC-0126-00",
+      "baseline": 0.6108410000000001,
+      "baselineComponents": {
+        "amount_rupees": 0.060841,
+        "recipient_out_count": 0.55
+      },
+      "model": 0.9728151976349543,
+      "contributions": {
+        "amount_rupees": -0.02022008171385011,
+        "recipient_out_count": 1.3570795283287749,
+        "recipient_in_count": 0.08613480388543784,
+        "recipient_unique_out": -0.0019716971763256825,
+        "recipient_reciprocal_degree": 0.28505371308568156,
+        "sender_recipient_prior": 4.1510052099006876,
+        "two_hop_degree": 0.01976835919113597,
+        "outbound_density": -0.017720322279763605,
+        "intercept": -2.281593460134385
+      }
+    },
+    {
+      "alertId": "ALT-0112",
+      "family": "FAM-0112",
+      "label": 0,
+      "knownLinkedBenign": false,
+      "eventId": "EV-0112-0081",
+      "asOf": "2026-03-20T04:35:10+00:00",
+      "split": "test",
+      "component": "AC-0112-00",
+      "baseline": 0.649146,
+      "baselineComponents": {
+        "amount_rupees": 0.09914600000000001,
+        "recipient_out_count": 0.55
+      },
+      "model": 0.008945153718775972,
+      "contributions": {
+        "amount_rupees": -0.013595923403802293,
+        "recipient_out_count": -0.8030463549790282,
+        "recipient_in_count": -0.015778154994443492,
+        "recipient_unique_out": 0.005270943494529092,
+        "recipient_reciprocal_degree": -0.014841546063192053,
+        "sender_recipient_prior": -1.558011629406362,
+        "two_hop_degree": 0.031847848441271275,
+        "outbound_density": -0.05790969843803321,
+        "intercept": -2.281593460134385
+      }
+    },
+    {
+      "alertId": "ALT-0127",
+      "family": "FAM-0127",
+      "label": 1,
+      "knownLinkedBenign": false,
+      "eventId": "EV-0127-0081",
+      "asOf": "2026-03-21T04:35:10+00:00",
+      "split": "test",
+      "component": "AC-0127-00",
+      "baseline": 0.7661230000000001,
+      "baselineComponents": {
+        "amount_rupees": 0.216123,
+        "recipient_out_count": 0.55
+      },
+      "model": 0.9772800322933414,
+      "contributions": {
+        "amount_rupees": 0.011852764243734912,
+        "recipient_out_count": 0.8868996975533346,
+        "recipient_in_count": 0.08236842953918477,
+        "recipient_unique_out": 0.0034903562716877682,
+        "recipient_reciprocal_degree": -0.09338567892420918,
+        "sender_recipient_prior": 5.136766010763263,
+        "two_hop_degree": 0.029459180475418748,
+        "outbound_density": -0.014328236643792226,
+        "intercept": -2.281593460134385
+      }
+    },
+    {
+      "alertId": "ALT-00EB",
+      "family": "FAM-00EB",
+      "label": 0,
+      "knownLinkedBenign": false,
+      "eventId": "EV-00EB-0081",
+      "asOf": "2026-03-21T04:35:20+00:00",
+      "split": "test",
+      "component": "AC-00EB-00",
+      "baseline": 0.701179,
+      "baselineComponents": {
+        "amount_rupees": 0.151179,
+        "recipient_out_count": 0.55
+      },
+      "model": 0.008945153718775972,
+      "contributions": {
+        "amount_rupees": -0.007711664704913593,
+        "recipient_out_count": -0.7913556859272338,
+        "recipient_in_count": -0.018244563144256223,
+        "recipient_unique_out": 0.005270943494529092,
+        "recipient_reciprocal_degree": -0.01787867259630703,
+        "sender_recipient_prior": -1.5858251960465344,
+        "two_hop_degree": 0.031847848441271275,
+        "outbound_density": -0.042167524865616146,
+        "intercept": -2.281593460134385
+      }
+    },
+    {
+      "alertId": "ALT-00FF",
+      "family": "FAM-00FF",
+      "label": 1,
+      "knownLinkedBenign": false,
+      "eventId": "EV-00FF-0081",
+      "asOf": "2026-03-21T04:36:22+00:00",
+      "split": "test",
+      "component": "AC-00FF-00",
+      "baseline": 0.7431190000000001,
+      "baselineComponents": {
+        "amount_rupees": 0.193119,
+        "recipient_out_count": 0.55
+      },
+      "model": 0.970207188628755,
+      "contributions": {
+        "amount_rupees": 0.011852764243734912,
+        "recipient_out_count": 0.7906678591272019,
+        "recipient_in_count": 0.10544162630970358,
+        "recipient_unique_out": -0.0019716971763256825,
+        "recipient_reciprocal_degree": -0.014776040675297248,
+        "sender_recipient_prior": 4.919510974980132,
+        "two_hop_degree": -0.03156128007561372,
+        "outbound_density": -0.014328236643792226,
+        "intercept": -2.281593460134385
+      }
+    },
+    {
+      "alertId": "ALT-0113",
+      "family": "FAM-0113",
+      "label": 1,
+      "knownLinkedBenign": false,
+      "eventId": "EV-0113-0081",
+      "asOf": "2026-03-21T04:36:22+00:00",
+      "split": "test",
+      "component": "AC-0113-00",
+      "baseline": 0.900895,
+      "baselineComponents": {
+        "amount_rupees": 0.35089499999999996,
+        "recipient_out_count": 0.55
+      },
+      "model": 0.21014231553949325,
+      "contributions": {
+        "amount_rupees": 0.07433427303507155,
+        "recipient_out_count": -2.9016976065180895,
+        "recipient_in_count": 0.054327389415699784,
+        "recipient_unique_out": -0.010422388882663357,
+        "recipient_reciprocal_degree": 0.1278378551565249,
+        "sender_recipient_prior": 3.753345943579123,
+        "two_hop_degree": -0.1664161239794274,
+        "outbound_density": 0.026216329580329285,
+        "intercept": -2.281593460134385
+      }
+    },
+    {
+      "alertId": "ALT-00EC",
+      "family": "FAM-00EC",
+      "label": 0,
+      "knownLinkedBenign": true,
+      "eventId": "EV-00EC-0081",
+      "asOf": "2026-03-22T04:35:04+00:00",
+      "split": "test",
+      "component": "AC-00EC-00",
+      "baseline": 0.7788200000000001,
+      "baselineComponents": {
+        "amount_rupees": 0.22882,
+        "recipient_out_count": 0.55
+      },
+      "model": 0.009213785348957641,
+      "contributions": {
+        "amount_rupees": 0.005915728435482177,
+        "recipient_out_count": 0.07289801494270456,
+        "recipient_in_count": -0.07925012113550627,
+        "recipient_unique_out": -0.001246208296906505,
+        "recipient_reciprocal_degree": 0.09586027812129115,
+        "sender_recipient_prior": -2.4110154805196347,
+        "two_hop_degree": -0.018044807903135344,
+        "outbound_density": -0.061321957618486404,
+        "intercept": -2.281593460134385
+      }
+    },
+    {
+      "alertId": "ALT-0100",
+      "family": "FAM-0100",
+      "label": 0,
+      "knownLinkedBenign": false,
+      "eventId": "EV-0100-0081",
+      "asOf": "2026-03-22T04:35:04+00:00",
+      "split": "test",
+      "component": "AC-0100-00",
+      "baseline": 0.78105,
+      "baselineComponents": {
+        "amount_rupees": 0.23105000000000003,
+        "recipient_out_count": 0.55
+      },
+      "model": 0.008945153718775972,
+      "contributions": {
+        "amount_rupees": 0.013018891754219247,
+        "recipient_out_count": -0.7887222613635605,
+        "recipient_in_count": -0.0182896997067973,
+        "recipient_unique_out": 0.005270943494529092,
+        "recipient_reciprocal_degree": -0.014841546063192053,
+        "sender_recipient_prior": -1.5865540031311054,
+        "two_hop_degree": 0.02196285810487955,
+        "outbound_density": -0.05790969843803321,
+        "intercept": -2.281593460134385
+      }
+    },
+    {
+      "alertId": "ALT-0128",
+      "family": "FAM-0128",
+      "label": 0,
+      "knownLinkedBenign": false,
+      "eventId": "EV-0128-0081",
+      "asOf": "2026-03-22T04:35:04+00:00",
+      "split": "test",
+      "component": "AC-0128-00",
+      "baseline": 0.6931670000000001,
+      "baselineComponents": {
+        "amount_rupees": 0.14316700000000002,
+        "recipient_out_count": 0.55
+      },
+      "model": 0.008945153718775972,
+      "contributions": {
+        "amount_rupees": -0.007711664704913593,
+        "recipient_out_count": -0.808002259178671,
+        "recipient_in_count": -0.01783089416425971,
+        "recipient_unique_out": -0.0029696394849936286,
+        "recipient_reciprocal_degree": -0.014841546063192032,
+        "sender_recipient_prior": -1.5486466617562689,
+        "two_hop_degree": 0.031847848441271275,
+        "outbound_density": -0.05790969843803321,
+        "intercept": -2.281593460134385
+      }
+    },
+    {
+      "alertId": "ALT-0114",
+      "family": "FAM-0114",
+      "label": 1,
+      "knownLinkedBenign": false,
+      "eventId": "EV-0114-0081",
+      "asOf": "2026-03-22T04:36:22+00:00",
+      "split": "test",
+      "component": "AC-0114-00",
+      "baseline": 0.7878630000000001,
+      "baselineComponents": {
+        "amount_rupees": 0.23786300000000005,
+        "recipient_out_count": 0.55
+      },
+      "model": 0.9654665064227801,
+      "contributions": {
+        "amount_rupees": 0.02150615268664963,
+        "recipient_out_count": 1.1666509823138833,
+        "recipient_in_count": 0.27821277195864447,
+        "recipient_unique_out": -0.0047138743281760435,
+        "recipient_reciprocal_degree": 0.020136049962310207,
+        "sender_recipient_prior": 4.285769232966574,
+        "two_hop_degree": -0.11096736604950434,
+        "outbound_density": -0.0443187599185162,
+        "intercept": -2.281593460134385
+      }
+    },
+    {
+      "alertId": "ALT-0129",
+      "family": "FAM-0129",
+      "label": 0,
+      "knownLinkedBenign": false,
+      "eventId": "EV-0129-0081",
+      "asOf": "2026-03-23T04:35:04+00:00",
+      "split": "test",
+      "component": "AC-0129-00",
+      "baseline": 0.791494,
+      "baselineComponents": {
+        "amount_rupees": 0.241494,
+        "recipient_out_count": 0.55
+      },
+      "model": 0.008893073692288318,
+      "contributions": {
+        "amount_rupees": 0.01452684759401443,
+        "recipient_out_count": -0.9513310910164684,
+        "recipient_in_count": 0.05750595868540738,
+        "recipient_unique_out": 0.005270943494529092,
+        "recipient_reciprocal_degree": -0.07856221921139242,
+        "sender_recipient_prior": -1.4544671041176536,
+        "two_hop_degree": 0.01708856334925322,
+        "outbound_density": -0.041988127603882965,
+        "intercept": -2.281593460134385
+      }
+    },
+    {
+      "alertId": "ALT-0115",
+      "family": "FAM-0115",
+      "label": 1,
+      "knownLinkedBenign": false,
+      "eventId": "EV-0115-0081",
+      "asOf": "2026-03-23T04:35:10+00:00",
+      "split": "test",
+      "component": "AC-0115-00",
+      "baseline": 0.852339,
+      "baselineComponents": {
+        "amount_rupees": 0.30233899999999997,
+        "recipient_out_count": 0.55
+      },
+      "model": 0.9426455099613966,
+      "contributions": {
+        "amount_rupees": 0.013498475565313169,
+        "recipient_out_count": 0.9823359143114405,
+        "recipient_in_count": -0.1434472536179935,
+        "recipient_unique_out": 0.008426275145018418,
+        "recipient_reciprocal_degree": 0.029107070276320778,
+        "sender_recipient_prior": 4.10831665659879,
+        "two_hop_degree": 0.0953954650571106,
+        "outbound_density": -0.01259998094725218,
+        "intercept": -2.281593460134385
+      }
+    },
+    {
+      "alertId": "ALT-0101",
+      "family": "FAM-0101",
+      "label": 1,
+      "knownLinkedBenign": false,
+      "eventId": "EV-0101-0081",
+      "asOf": "2026-03-23T04:35:20+00:00",
+      "split": "test",
+      "component": "AC-0101-00",
+      "baseline": 0.7563540000000001,
+      "baselineComponents": {
+        "amount_rupees": 0.206354,
+        "recipient_out_count": 0.55
+      },
+      "model": 0.9772800322933414,
+      "contributions": {
+        "amount_rupees": 0.011852764243734912,
+        "recipient_out_count": 0.6906815127298492,
+        "recipient_in_count": 0.06348963292432216,
+        "recipient_unique_out": 0.0034903562716877682,
+        "recipient_reciprocal_degree": 0.003991846787265896,
+        "sender_recipient_prior": 5.315505927041173,
+        "two_hop_degree": -0.03156128007561372,
+        "outbound_density": -0.014328236643792226,
+        "intercept": -2.281593460134385
+      }
+    },
+    {
+      "alertId": "ALT-00ED",
+      "family": "FAM-00ED",
+      "label": 0,
+      "knownLinkedBenign": true,
+      "eventId": "EV-00ED-0081",
+      "asOf": "2026-03-23T04:36:22+00:00",
+      "split": "test",
+      "component": "AC-00ED-00",
+      "baseline": 0.772741,
+      "baselineComponents": {
+        "amount_rupees": 0.222741,
+        "recipient_out_count": 0.55
+      },
+      "model": 0.25862854732550394,
+      "contributions": {
+        "amount_rupees": 0.005915728435482177,
+        "recipient_out_count": 2.130307802435535,
+        "recipient_in_count": -0.04684726387369838,
+        "recipient_unique_out": -0.001246208296906505,
+        "recipient_reciprocal_degree": 1.2366449330104825,
+        "sender_recipient_prior": -2.024083817304501,
+        "two_hop_degree": -0.018646990177715927,
+        "outbound_density": -0.05355965738096152,
+        "intercept": -2.281593460134385
+      }
+    },
+    {
+      "alertId": "ALT-0102",
+      "family": "FAM-0102",
+      "label": 0,
+      "knownLinkedBenign": true,
+      "eventId": "EV-0102-0081",
+      "asOf": "2026-03-24T04:35:04+00:00",
+      "split": "test",
+      "component": "AC-0102-00",
+      "baseline": 0.939768,
+      "baselineComponents": {
+        "amount_rupees": 0.389768,
+        "recipient_out_count": 0.55
+      },
+      "model": 0.011049256909974069,
+      "contributions": {
+        "amount_rupees": 0.011470345927811374,
+        "recipient_out_count": 0.28425696299406156,
+        "recipient_in_count": -0.18762175517905777,
+        "recipient_unique_out": -0.001246208296906505,
+        "recipient_reciprocal_degree": -0.10723072221176456,
+        "sender_recipient_prior": -2.134446387280389,
+        "two_hop_degree": -0.020918380686123145,
+        "outbound_density": -0.056951743016932906,
+        "intercept": -2.281593460134385
+      }
+    },
+    {
+      "alertId": "ALT-0116",
+      "family": "FAM-0116",
+      "label": 1,
+      "knownLinkedBenign": false,
+      "eventId": "EV-0116-0081",
+      "asOf": "2026-03-24T04:35:04+00:00",
+      "split": "test",
+      "component": "AC-0116-00",
+      "baseline": 0.6842330000000001,
+      "baselineComponents": {
+        "amount_rupees": 0.134233,
+        "recipient_out_count": 0.55
+      },
+      "model": 0.8008588950089258,
+      "contributions": {
+        "amount_rupees": -0.049136992066063034,
+        "recipient_out_count": -1.0810178924128262,
+        "recipient_in_count": 0.07357910326699803,
+        "recipient_unique_out": -0.010422388882663357,
+        "recipient_reciprocal_degree": 0.14212812840861785,
+        "sender_recipient_prior": 4.534831099995781,
+        "two_hop_degree": 0.1268654261890235,
+        "outbound_density": -0.06356189761166439,
+        "intercept": -2.281593460134385
+      }
+    },
+    {
+      "alertId": "ALT-00EE",
+      "family": "FAM-00EE",
+      "label": 0,
+      "knownLinkedBenign": false,
+      "eventId": "EV-00EE-0081",
+      "asOf": "2026-03-24T04:35:20+00:00",
+      "split": "test",
+      "component": "AC-00EE-00",
+      "baseline": 0.7652080000000001,
+      "baselineComponents": {
+        "amount_rupees": 0.215208,
+        "recipient_out_count": 0.55
+      },
+      "model": 0.02673301961683862,
+      "contributions": {
+        "amount_rupees": 0.07638945385322374,
+        "recipient_out_count": -3.3196230981537815,
+        "recipient_in_count": 0.09626234199765683,
+        "recipient_unique_out": 0.040172324236629704,
+        "recipient_reciprocal_degree": -0.16068811194201185,
+        "sender_recipient_prior": 1.7827527403891168,
+        "two_hop_degree": 0.1418452489585656,
+        "outbound_density": 0.02972361846825288,
+        "intercept": -2.281593460134385
+      }
+    },
+    {
+      "alertId": "ALT-012A",
+      "family": "FAM-012A",
+      "label": 1,
+      "knownLinkedBenign": false,
+      "eventId": "EV-012A-0081",
+      "asOf": "2026-03-24T04:35:20+00:00",
+      "split": "test",
+      "component": "AC-012A-00",
+      "baseline": 0.8252200000000001,
+      "baselineComponents": {
+        "amount_rupees": 0.27521999999999996,
+        "recipient_out_count": 0.55
+      },
+      "model": 0.11833978332159899,
+      "contributions": {
+        "amount_rupees": 0.011470345927811449,
+        "recipient_out_count": 0.11195332710582692,
+        "recipient_in_count": 0.22122960361798044,
+        "recipient_unique_out": -0.014073899337120787,
+        "recipient_reciprocal_degree": 0.27090445478955066,
+        "sender_recipient_prior": -0.4716363358053669,
+        "two_hop_degree": 0.18023438240737924,
+        "outbound_density": -0.03673515222758513,
+        "intercept": -2.281593460134385
+      }
+    },
+    {
+      "alertId": "ALT-0117",
+      "family": "FAM-0117",
+      "label": 1,
+      "knownLinkedBenign": false,
+      "eventId": "EV-0117-0081",
+      "asOf": "2026-03-25T04:35:04+00:00",
+      "split": "test",
+      "component": "AC-0117-00",
+      "baseline": 0.70132,
+      "baselineComponents": {
+        "amount_rupees": 0.15132,
+        "recipient_out_count": 0.55
+      },
+      "model": 0.9772800322933414,
+      "contributions": {
+        "amount_rupees": -0.004501155799368279,
+        "recipient_out_count": 0.9102361901991112,
+        "recipient_in_count": 0.08236842953918477,
+        "recipient_unique_out": 0.0034903562716877682,
+        "recipient_reciprocal_degree": -0.09338567892420918,
+        "sender_recipient_prior": 5.12978343816059,
+        "two_hop_degree": 0.029459180475418748,
+        "outbound_density": -0.014328236643792226,
+        "intercept": -2.281593460134385
+      }
+    },
+    {
+      "alertId": "ALT-0103",
+      "family": "FAM-0103",
+      "label": 0,
+      "knownLinkedBenign": false,
+      "eventId": "EV-0103-0081",
+      "asOf": "2026-03-25T04:35:10+00:00",
+      "split": "test",
+      "component": "AC-0103-00",
+      "baseline": 0.7909900000000001,
+      "baselineComponents": {
+        "amount_rupees": 0.24098999999999998,
+        "recipient_out_count": 0.55
+      },
+      "model": 0.9426455099613966,
+      "contributions": {
+        "amount_rupees": 0.013498475565313186,
+        "recipient_out_count": 1.2313044572365823,
+        "recipient_in_count": -0.1434472536179935,
+        "recipient_unique_out": 0.008426275145018418,
+        "recipient_reciprocal_degree": -0.09537720118624977,
+        "sender_recipient_prior": 3.9838323851362176,
+        "two_hop_degree": 0.0953954650571106,
+        "outbound_density": -0.01259998094725218,
+        "intercept": -2.281593460134385
+      }
+    },
+    {
+      "alertId": "ALT-012B",
+      "family": "FAM-012B",
+      "label": 0,
+      "knownLinkedBenign": true,
+      "eventId": "EV-012B-0081",
+      "asOf": "2026-03-25T04:35:10+00:00",
+      "split": "test",
+      "component": "AC-012B-00",
+      "baseline": 0.748951,
+      "baselineComponents": {
+        "amount_rupees": 0.19895100000000002,
+        "recipient_out_count": 0.55
+      },
+      "model": 0.009210260501634556,
+      "contributions": {
+        "amount_rupees": 0.005915728435482177,
+        "recipient_out_count": 0.18648475832887654,
+        "recipient_in_count": -0.042394650164993546,
+        "recipient_unique_out": -0.001246208296906505,
+        "recipient_reciprocal_degree": -0.04110341260800966,
+        "sender_recipient_prior": -2.4525336384277816,
+        "two_hop_degree": 0.009608633217468392,
+        "outbound_density": -0.061321957618486404,
+        "intercept": -2.281593460134385
+      }
+    },
+    {
+      "alertId": "ALT-00EF",
+      "family": "FAM-00EF",
+      "label": 1,
+      "knownLinkedBenign": false,
+      "eventId": "EV-00EF-0081",
+      "asOf": "2026-03-25T04:35:20+00:00",
+      "split": "test",
+      "component": "AC-00EF-00",
+      "baseline": 0.894341,
+      "baselineComponents": {
+        "amount_rupees": 0.344341,
+        "recipient_out_count": 0.55
+      },
+      "model": 0.966728694675628,
+      "contributions": {
+        "amount_rupees": 0.011852764243734815,
+        "recipient_out_count": 0.7260580605919774,
+        "recipient_in_count": 0.10544162630970358,
+        "recipient_unique_out": -0.0019716971763256825,
+        "recipient_reciprocal_degree": -0.08013511039779782,
+        "sender_recipient_prior": 4.935459901899148,
+        "two_hop_degree": -0.03156128007561372,
+        "outbound_density": -0.014328236643792226,
+        "intercept": -2.281593460134385
+      }
+    }
+  ],
+  "latency": {
+    "transactions": 40200,
+    "hardware": {
+      "architecture": "arm64",
+      "os": "macOS-26.6.1-arm64-arm-64bit",
+      "logicalCpusReported": 11,
+      "python": "3.12.5",
+      "duckdb": "1.4.4",
+      "duckdbThreads": 1,
+      "cpu": "Apple M3 Pro",
+      "memory": "18 GB"
+    },
+    "maxHops": 3,
+    "horizonMinutes": 120,
+    "breadth": 16,
+    "resultCap": 70,
+    "algorithmVersion": "forward-bfs-v1",
+    "setup": {
+      "warm": "Reused connection after five untimed traces",
+      "cold_connection": "Fresh DuckDB connection per trace, including open and close. OS caches retained."
+    },
+    "summary": {
+      "warm": {
+        "p50Ms": 10.511229,
+        "p95Ms": 12.199324850000002,
+        "samples": 72
+      },
+      "cold_connection": {
+        "p50Ms": 17.165708000000002,
+        "p95Ms": 18.4892853,
+        "samples": 72
+      }
+    }
+  },
+  "targets": {
+    "warmP95Ms": 100,
+    "ranking": "Compare at matched capacity and recall"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "candidateAlerts": 300,
+  "eligibleAlerts": 300,
+  "excluded": {},
+  "duplicatesRemoved": 43,
+  "connectedComponentsDisjoint": true,
+  "chronologicalBoundary": true,
+  "connectedFamilyIntegrity": true,
+  "labelAndIdentifiersInFeatureMatrix": false,
+  "featureWindow": "24 hours before the alert seed in stable order, received at or before alert cutoff",
+  "support": {
+    "train": {
+      "alerts": 165,
+      "positive": 45,
+      "knownLinkedBenign": 44,
+      "families": 165
+    },
+    "validation": {
+      "alerts": 60,
+      "positive": 21,
+      "knownLinkedBenign": 11,
+      "families": 60
+    },
+    "test": {
+      "alerts": 75,
+      "positive": 29,
+      "knownLinkedBenign": 16,
+      "families": 75
+    }
+  }
+}

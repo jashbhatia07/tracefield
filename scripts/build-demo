@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+set -euo pipefail
+if [[ $# -ne 1 || "$1" != /* ]]; then
+  echo "Usage: scripts/build-demo /absolute/path/to/output" >&2
+  exit 2
+fi
+destination="$1"
+cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.."
+python_bin="${WORKBENCH_PYTHON:-.venv/bin/python}"
+data_dir="$(mktemp -d)"
+trap 'rm -f -- "$data_dir/hosted-data.json"; rmdir -- "$data_dir"' EXIT
+"$python_bin" -m app.hosted_data "$data_dir/hosted-data.json"
+WORKBENCH_DEMO_DATA="$data_dir" npm --prefix web run build -- --mode demo --outDir "$destination"

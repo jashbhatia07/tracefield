@@ -1,0 +1,835 @@
+{
+  "formatVersion": 1,
+  "complaint": {
+    "caseId": "CASE-1042",
+    "referenceAlias": "REF-7Q2M",
+    "openedAt": "2026-04-18T10:06:00+05:30",
+    "analystAlias": "ANL-07"
+  },
+  "fixture": {
+    "complaint": {
+      "caseId": "CASE-1042",
+      "referenceAlias": "REF-7Q2M",
+      "openedAt": "2026-04-18T10:06:00+05:30",
+      "analystAlias": "ANL-07"
+    },
+    "seedEventId": "EV-501",
+    "datasetVersion": "DEMO-V1",
+    "replays": {
+      "before": "2026-04-18T10:15:00+05:30",
+      "after": "2026-04-18T10:40:00+05:30"
+    },
+    "defaultQuery": {
+      "caseId": "CASE-1042",
+      "asOf": "2026-04-18T10:40:00+05:30",
+      "horizonMinutes": 60,
+      "maxHops": 3
+    },
+    "aliases": {
+      "AC-8F1": "Reported sender",
+      "AC-2K9": "First recipient",
+      "AC-4M2": "Onward account",
+      "AC-7R6": "Onward account",
+      "AC-9T3": "Adjacent merchant",
+      "AC-5P8": "Competing source"
+    },
+    "events": [
+      {
+        "eventId": "EV-506",
+        "referenceAlias": "REF-5J1C",
+        "occurredAt": "2026-04-18T10:12:00+05:30",
+        "receivedAt": "2026-04-18T10:28:00+05:30",
+        "fromAlias": "AC-4M2",
+        "toAlias": "AC-2K9",
+        "amountPaise": 200000,
+        "rail": "upi_demo",
+        "kind": "reversal",
+        "reversesEventId": "EV-503",
+        "datasetVersion": "DEMO-V1"
+      },
+      {
+        "eventId": "EV-504",
+        "referenceAlias": "REF-4T8B",
+        "occurredAt": "2026-04-18T10:09:00+05:30",
+        "receivedAt": "2026-04-18T10:09:08+05:30",
+        "fromAlias": "AC-2K9",
+        "toAlias": "AC-7R6",
+        "amountPaise": 400000,
+        "rail": "imps_demo",
+        "kind": "payment",
+        "reversesEventId": null,
+        "datasetVersion": "DEMO-V1"
+      },
+      {
+        "eventId": "EV-501",
+        "referenceAlias": "REF-7Q2M",
+        "occurredAt": "2026-04-18T09:58:00+05:30",
+        "receivedAt": "2026-04-18T09:58:10+05:30",
+        "fromAlias": "AC-8F1",
+        "toAlias": "AC-2K9",
+        "amountPaise": 1000000,
+        "rail": "upi_demo",
+        "kind": "payment",
+        "reversesEventId": null,
+        "datasetVersion": "DEMO-V1"
+      },
+      {
+        "eventId": "EV-502",
+        "referenceAlias": "REF-6A3S",
+        "occurredAt": "2026-04-18T10:02:00+05:30",
+        "receivedAt": "2026-04-18T10:02:18+05:30",
+        "fromAlias": "AC-5P8",
+        "toAlias": "AC-2K9",
+        "amountPaise": 850000,
+        "rail": "neft_demo",
+        "kind": "payment",
+        "reversesEventId": null,
+        "datasetVersion": "DEMO-V1"
+      },
+      {
+        "eventId": "EV-505",
+        "referenceAlias": "REF-8W9D",
+        "occurredAt": "2026-04-18T10:11:00+05:30",
+        "receivedAt": "2026-04-18T10:11:13+05:30",
+        "fromAlias": "AC-7R6",
+        "toAlias": "AC-9T3",
+        "amountPaise": 125000,
+        "rail": "upi_demo",
+        "kind": "payment",
+        "reversesEventId": null,
+        "datasetVersion": "DEMO-V1"
+      },
+      {
+        "eventId": "EV-503",
+        "referenceAlias": "REF-3Q6F",
+        "occurredAt": "2026-04-18T10:05:00+05:30",
+        "receivedAt": "2026-04-18T10:05:11+05:30",
+        "fromAlias": "AC-2K9",
+        "toAlias": "AC-4M2",
+        "amountPaise": 600000,
+        "rail": "upi_demo",
+        "kind": "payment",
+        "reversesEventId": null,
+        "datasetVersion": "DEMO-V1"
+      },
+      {
+        "eventId": "EV-490",
+        "referenceAlias": "REF-7Q2M",
+        "occurredAt": "2026-04-17T14:20:00+05:30",
+        "receivedAt": "2026-04-17T14:20:03+05:30",
+        "fromAlias": "AC-1Z7",
+        "toAlias": "AC-6J4",
+        "amountPaise": 275000,
+        "rail": "upi_demo",
+        "kind": "payment",
+        "reversesEventId": null,
+        "datasetVersion": "DEMO-V1"
+      }
+    ]
+  },
+  "replay": {
+    "trace": {
+      "runId": "RUN-EA6FCD5C3305E9FA2D31",
+      "datasetVersion": "DEMO-V1",
+      "query": {
+        "caseId": "CASE-1042",
+        "asOf": "2026-04-18T05:10:00Z",
+        "horizonMinutes": 60,
+        "maxHops": 3
+      },
+      "algorithmVersion": "forward-bfs-v1",
+      "nodes": [
+        "AC-8F1",
+        "AC-2K9",
+        "AC-4M2",
+        "AC-7R6",
+        "AC-9T3"
+      ],
+      "edges": [
+        {
+          "eventId": "EV-501",
+          "hop": 0,
+          "parentEventIds": [],
+          "relation": "seed",
+          "attributedPaiseMin": 1000000,
+          "attributedPaiseMax": 1000000,
+          "limitReason": null
+        },
+        {
+          "eventId": "EV-503",
+          "hop": 1,
+          "parentEventIds": [
+            "EV-501"
+          ],
+          "relation": "temporally_connected",
+          "attributedPaiseMin": 0,
+          "attributedPaiseMax": 600000,
+          "limitReason": "Opening balance is unknown. Visible competing inflow: EV-502."
+        },
+        {
+          "eventId": "EV-504",
+          "hop": 1,
+          "parentEventIds": [
+            "EV-501"
+          ],
+          "relation": "temporally_connected",
+          "attributedPaiseMin": 0,
+          "attributedPaiseMax": 400000,
+          "limitReason": "Opening balance is unknown. Visible competing inflow: EV-502."
+        },
+        {
+          "eventId": "EV-505",
+          "hop": 2,
+          "parentEventIds": [
+            "EV-504"
+          ],
+          "relation": "temporally_connected",
+          "attributedPaiseMin": 0,
+          "attributedPaiseMax": 125000,
+          "limitReason": "Opening balance is unknown."
+        },
+        {
+          "eventId": "EV-506",
+          "hop": 1,
+          "parentEventIds": [
+            "EV-503"
+          ],
+          "relation": "reversal",
+          "attributedPaiseMin": 0,
+          "attributedPaiseMax": 200000,
+          "limitReason": "Linked ledger adjustment. It adds no disputed inflow."
+        }
+      ],
+      "limits": [
+        "Downstream attribution ranges are alternative, overlapping estimates.",
+        "Outstanding paise reflects linked ledger reversals received by the cutoff."
+      ],
+      "truncated": false
+    },
+    "seedEventId": "EV-501",
+    "settings": {
+      "breadth": 16,
+      "resultCap": 70,
+      "contextCap": 24
+    },
+    "ledger": [
+      {
+        "eventId": "EV-501",
+        "referenceAlias": "REF-7Q2M",
+        "occurredAt": "2026-04-18T04:28:00Z",
+        "receivedAt": "2026-04-18T04:28:10Z",
+        "fromAlias": "AC-8F1",
+        "toAlias": "AC-2K9",
+        "amountPaise": 1000000,
+        "rail": "upi_demo",
+        "kind": "payment",
+        "reversesEventId": null,
+        "datasetVersion": "DEMO-V1"
+      },
+      {
+        "eventId": "EV-502",
+        "referenceAlias": "REF-6A3S",
+        "occurredAt": "2026-04-18T04:32:00Z",
+        "receivedAt": "2026-04-18T04:32:18Z",
+        "fromAlias": "AC-5P8",
+        "toAlias": "AC-2K9",
+        "amountPaise": 850000,
+        "rail": "neft_demo",
+        "kind": "payment",
+        "reversesEventId": null,
+        "datasetVersion": "DEMO-V1"
+      },
+      {
+        "eventId": "EV-503",
+        "referenceAlias": "REF-3Q6F",
+        "occurredAt": "2026-04-18T04:35:00Z",
+        "receivedAt": "2026-04-18T04:35:11Z",
+        "fromAlias": "AC-2K9",
+        "toAlias": "AC-4M2",
+        "amountPaise": 600000,
+        "rail": "upi_demo",
+        "kind": "payment",
+        "reversesEventId": null,
+        "datasetVersion": "DEMO-V1"
+      },
+      {
+        "eventId": "EV-504",
+        "referenceAlias": "REF-4T8B",
+        "occurredAt": "2026-04-18T04:39:00Z",
+        "receivedAt": "2026-04-18T04:39:08Z",
+        "fromAlias": "AC-2K9",
+        "toAlias": "AC-7R6",
+        "amountPaise": 400000,
+        "rail": "imps_demo",
+        "kind": "payment",
+        "reversesEventId": null,
+        "datasetVersion": "DEMO-V1"
+      },
+      {
+        "eventId": "EV-505",
+        "referenceAlias": "REF-8W9D",
+        "occurredAt": "2026-04-18T04:41:00Z",
+        "receivedAt": "2026-04-18T04:41:13Z",
+        "fromAlias": "AC-7R6",
+        "toAlias": "AC-9T3",
+        "amountPaise": 125000,
+        "rail": "upi_demo",
+        "kind": "payment",
+        "reversesEventId": null,
+        "datasetVersion": "DEMO-V1"
+      },
+      {
+        "eventId": "EV-506",
+        "referenceAlias": "REF-5J1C",
+        "occurredAt": "2026-04-18T04:42:00Z",
+        "receivedAt": "2026-04-18T04:58:00Z",
+        "fromAlias": "AC-4M2",
+        "toAlias": "AC-2K9",
+        "amountPaise": 200000,
+        "rail": "upi_demo",
+        "kind": "reversal",
+        "reversesEventId": "EV-503",
+        "datasetVersion": "DEMO-V1"
+      }
+    ],
+    "contextEvidenceIds": [
+      "EV-502"
+    ],
+    "outstandingPaise": {
+      "EV-501": 1000000,
+      "EV-503": 400000,
+      "EV-504": 400000,
+      "EV-505": 125000
+    }
+  },
+  "draft": {
+    "reviewStatus": "Draft \u00b7 second review pending",
+    "mode": "Template",
+    "facts": [
+      {
+        "factId": "FACT-EV-501",
+        "evidenceIds": [
+          "EV-501"
+        ],
+        "ledger": {
+          "eventId": "EV-501",
+          "referenceAlias": "REF-7Q2M",
+          "occurredAt": "2026-04-18T04:28:00Z",
+          "receivedAt": "2026-04-18T04:28:10Z",
+          "fromAlias": "AC-8F1",
+          "toAlias": "AC-2K9",
+          "amountPaise": 1000000,
+          "rail": "upi_demo",
+          "kind": "payment",
+          "reversesEventId": null,
+          "datasetVersion": "DEMO-V1"
+        },
+        "wordings": [
+          "2026-04-18 09:58:00 IST, AC-8F1 \u2192 AC-2K9. \u20b910,000.00 prepaid payment \u00b7 reference REF-7Q2M.",
+          "Reference REF-7Q2M records \u20b910,000.00 (prepaid payment) at 2026-04-18 09:58:00 IST, AC-8F1 \u2192 AC-2K9."
+        ]
+      },
+      {
+        "factId": "FACT-EV-502",
+        "evidenceIds": [
+          "EV-502"
+        ],
+        "ledger": {
+          "eventId": "EV-502",
+          "referenceAlias": "REF-6A3S",
+          "occurredAt": "2026-04-18T04:32:00Z",
+          "receivedAt": "2026-04-18T04:32:18Z",
+          "fromAlias": "AC-5P8",
+          "toAlias": "AC-2K9",
+          "amountPaise": 850000,
+          "rail": "neft_demo",
+          "kind": "payment",
+          "reversesEventId": null,
+          "datasetVersion": "DEMO-V1"
+        },
+        "wordings": [
+          "2026-04-18 10:02:00 IST, AC-5P8 \u2192 AC-2K9. \u20b98,500.00 prepaid payment \u00b7 reference REF-6A3S.",
+          "Reference REF-6A3S records \u20b98,500.00 (prepaid payment) at 2026-04-18 10:02:00 IST, AC-5P8 \u2192 AC-2K9."
+        ]
+      },
+      {
+        "factId": "FACT-EV-503",
+        "evidenceIds": [
+          "EV-503"
+        ],
+        "ledger": {
+          "eventId": "EV-503",
+          "referenceAlias": "REF-3Q6F",
+          "occurredAt": "2026-04-18T04:35:00Z",
+          "receivedAt": "2026-04-18T04:35:11Z",
+          "fromAlias": "AC-2K9",
+          "toAlias": "AC-4M2",
+          "amountPaise": 600000,
+          "rail": "upi_demo",
+          "kind": "payment",
+          "reversesEventId": null,
+          "datasetVersion": "DEMO-V1"
+        },
+        "wordings": [
+          "2026-04-18 10:05:00 IST, AC-2K9 \u2192 AC-4M2. \u20b96,000.00 prepaid payment \u00b7 reference REF-3Q6F.",
+          "Reference REF-3Q6F records \u20b96,000.00 (prepaid payment) at 2026-04-18 10:05:00 IST, AC-2K9 \u2192 AC-4M2."
+        ]
+      },
+      {
+        "factId": "FACT-EV-504",
+        "evidenceIds": [
+          "EV-504"
+        ],
+        "ledger": {
+          "eventId": "EV-504",
+          "referenceAlias": "REF-4T8B",
+          "occurredAt": "2026-04-18T04:39:00Z",
+          "receivedAt": "2026-04-18T04:39:08Z",
+          "fromAlias": "AC-2K9",
+          "toAlias": "AC-7R6",
+          "amountPaise": 400000,
+          "rail": "imps_demo",
+          "kind": "payment",
+          "reversesEventId": null,
+          "datasetVersion": "DEMO-V1"
+        },
+        "wordings": [
+          "2026-04-18 10:09:00 IST, AC-2K9 \u2192 AC-7R6. \u20b94,000.00 prepaid payment \u00b7 reference REF-4T8B.",
+          "Reference REF-4T8B records \u20b94,000.00 (prepaid payment) at 2026-04-18 10:09:00 IST, AC-2K9 \u2192 AC-7R6."
+        ]
+      },
+      {
+        "factId": "FACT-EV-505",
+        "evidenceIds": [
+          "EV-505"
+        ],
+        "ledger": {
+          "eventId": "EV-505",
+          "referenceAlias": "REF-8W9D",
+          "occurredAt": "2026-04-18T04:41:00Z",
+          "receivedAt": "2026-04-18T04:41:13Z",
+          "fromAlias": "AC-7R6",
+          "toAlias": "AC-9T3",
+          "amountPaise": 125000,
+          "rail": "upi_demo",
+          "kind": "payment",
+          "reversesEventId": null,
+          "datasetVersion": "DEMO-V1"
+        },
+        "wordings": [
+          "2026-04-18 10:11:00 IST, AC-7R6 \u2192 AC-9T3. \u20b91,250.00 prepaid payment \u00b7 reference REF-8W9D.",
+          "Reference REF-8W9D records \u20b91,250.00 (prepaid payment) at 2026-04-18 10:11:00 IST, AC-7R6 \u2192 AC-9T3."
+        ]
+      },
+      {
+        "factId": "FACT-EV-506",
+        "evidenceIds": [
+          "EV-506",
+          "EV-503"
+        ],
+        "ledger": {
+          "eventId": "EV-506",
+          "referenceAlias": "REF-5J1C",
+          "occurredAt": "2026-04-18T04:42:00Z",
+          "receivedAt": "2026-04-18T04:58:00Z",
+          "fromAlias": "AC-4M2",
+          "toAlias": "AC-2K9",
+          "amountPaise": 200000,
+          "rail": "upi_demo",
+          "kind": "reversal",
+          "reversesEventId": "EV-503",
+          "datasetVersion": "DEMO-V1"
+        },
+        "wordings": [
+          "2026-04-18 10:12:00 IST, AC-4M2 \u2192 AC-2K9. \u20b92,000.00 reversed against EV-503 \u00b7 reference REF-5J1C.",
+          "Reference REF-5J1C records \u20b92,000.00 (reversed against EV-503) at 2026-04-18 10:12:00 IST, AC-4M2 \u2192 AC-2K9."
+        ]
+      }
+    ],
+    "statements": [
+      {
+        "statementId": "FACT-EV-501",
+        "kind": "ledger_fact",
+        "factId": "FACT-EV-501",
+        "evidenceIds": [
+          "EV-501"
+        ],
+        "text": "2026-04-18 09:58:00 IST, AC-8F1 \u2192 AC-2K9. \u20b910,000.00 prepaid payment \u00b7 reference REF-7Q2M.",
+        "status": "verified",
+        "reasons": []
+      },
+      {
+        "statementId": "FACT-EV-502",
+        "kind": "ledger_fact",
+        "factId": "FACT-EV-502",
+        "evidenceIds": [
+          "EV-502"
+        ],
+        "text": "2026-04-18 10:02:00 IST, AC-5P8 \u2192 AC-2K9. \u20b98,500.00 prepaid payment \u00b7 reference REF-6A3S.",
+        "status": "verified",
+        "reasons": []
+      },
+      {
+        "statementId": "FACT-EV-503",
+        "kind": "ledger_fact",
+        "factId": "FACT-EV-503",
+        "evidenceIds": [
+          "EV-503"
+        ],
+        "text": "2026-04-18 10:05:00 IST, AC-2K9 \u2192 AC-4M2. \u20b96,000.00 prepaid payment \u00b7 reference REF-3Q6F.",
+        "status": "verified",
+        "reasons": []
+      },
+      {
+        "statementId": "FACT-EV-504",
+        "kind": "ledger_fact",
+        "factId": "FACT-EV-504",
+        "evidenceIds": [
+          "EV-504"
+        ],
+        "text": "2026-04-18 10:09:00 IST, AC-2K9 \u2192 AC-7R6. \u20b94,000.00 prepaid payment \u00b7 reference REF-4T8B.",
+        "status": "verified",
+        "reasons": []
+      },
+      {
+        "statementId": "FACT-EV-505",
+        "kind": "ledger_fact",
+        "factId": "FACT-EV-505",
+        "evidenceIds": [
+          "EV-505"
+        ],
+        "text": "2026-04-18 10:11:00 IST, AC-7R6 \u2192 AC-9T3. \u20b91,250.00 prepaid payment \u00b7 reference REF-8W9D.",
+        "status": "verified",
+        "reasons": []
+      },
+      {
+        "statementId": "FACT-EV-506",
+        "kind": "ledger_fact",
+        "factId": "FACT-EV-506",
+        "evidenceIds": [
+          "EV-506",
+          "EV-503"
+        ],
+        "text": "2026-04-18 10:12:00 IST, AC-4M2 \u2192 AC-2K9. \u20b92,000.00 reversed against EV-503 \u00b7 reference REF-5J1C.",
+        "status": "verified",
+        "reasons": []
+      },
+      {
+        "statementId": "PROP-1",
+        "kind": "inference",
+        "factId": null,
+        "evidenceIds": [
+          "EV-502",
+          "EV-503"
+        ],
+        "text": "A competing inflow could account for some or all of the onward payment.",
+        "status": "needs_review",
+        "reasons": []
+      }
+    ],
+    "openQuestions": [
+      "What were the opening balances and other available funds at the onward accounts?",
+      "What additional records would corroborate or rule out disputed-source attribution?"
+    ]
+  },
+  "history": [
+    {
+      "revision": 1,
+      "event": {
+        "auditId": "AUD-3A76EC00E3A7441286D08CFC4257E961",
+        "caseId": "CASE-1042",
+        "traceRunId": "RUN-EA6FCD5C3305E9FA2D31",
+        "timestamp": "2027-01-01T18:16:20.328274Z",
+        "type": "trace_run",
+        "actorAlias": "ANL-07",
+        "previousRevision": 0,
+        "decision": "computed",
+        "rationale": "Ran the stored trace configuration.",
+        "evidenceIds": [
+          "EV-501"
+        ]
+      },
+      "details": {
+        "query": {
+          "caseId": "CASE-1042",
+          "asOf": "2026-04-18T05:10:00Z",
+          "horizonMinutes": 60,
+          "maxHops": 3
+        }
+      }
+    },
+    {
+      "revision": 2,
+      "event": {
+        "auditId": "AUD-4A3598D1671B43AA9CF71BCF2961916B",
+        "caseId": "CASE-1042",
+        "traceRunId": "RUN-EA6FCD5C3305E9FA2D31",
+        "timestamp": "2027-01-01T18:16:20.332771Z",
+        "type": "draft_verify",
+        "actorAlias": "ANL-07",
+        "previousRevision": 1,
+        "decision": "draft_saved",
+        "rationale": "0 proposed statements rejected by the verifier.",
+        "evidenceIds": [
+          "EV-501",
+          "EV-502",
+          "EV-503",
+          "EV-504",
+          "EV-505",
+          "EV-506"
+        ]
+      },
+      "details": {
+        "draft": {
+          "reviewStatus": "Draft \u00b7 second review pending",
+          "mode": "Template",
+          "facts": [
+            {
+              "factId": "FACT-EV-501",
+              "evidenceIds": [
+                "EV-501"
+              ],
+              "ledger": {
+                "eventId": "EV-501",
+                "referenceAlias": "REF-7Q2M",
+                "occurredAt": "2026-04-18T04:28:00Z",
+                "receivedAt": "2026-04-18T04:28:10Z",
+                "fromAlias": "AC-8F1",
+                "toAlias": "AC-2K9",
+                "amountPaise": 1000000,
+                "rail": "upi_demo",
+                "kind": "payment",
+                "reversesEventId": null,
+                "datasetVersion": "DEMO-V1"
+              },
+              "wordings": [
+                "2026-04-18 09:58:00 IST, AC-8F1 \u2192 AC-2K9. \u20b910,000.00 prepaid payment \u00b7 reference REF-7Q2M.",
+                "Reference REF-7Q2M records \u20b910,000.00 (prepaid payment) at 2026-04-18 09:58:00 IST, AC-8F1 \u2192 AC-2K9."
+              ]
+            },
+            {
+              "factId": "FACT-EV-502",
+              "evidenceIds": [
+                "EV-502"
+              ],
+              "ledger": {
+                "eventId": "EV-502",
+                "referenceAlias": "REF-6A3S",
+                "occurredAt": "2026-04-18T04:32:00Z",
+                "receivedAt": "2026-04-18T04:32:18Z",
+                "fromAlias": "AC-5P8",
+                "toAlias": "AC-2K9",
+                "amountPaise": 850000,
+                "rail": "neft_demo",
+                "kind": "payment",
+                "reversesEventId": null,
+                "datasetVersion": "DEMO-V1"
+              },
+              "wordings": [
+                "2026-04-18 10:02:00 IST, AC-5P8 \u2192 AC-2K9. \u20b98,500.00 prepaid payment \u00b7 reference REF-6A3S.",
+                "Reference REF-6A3S records \u20b98,500.00 (prepaid payment) at 2026-04-18 10:02:00 IST, AC-5P8 \u2192 AC-2K9."
+              ]
+            },
+            {
+              "factId": "FACT-EV-503",
+              "evidenceIds": [
+                "EV-503"
+              ],
+              "ledger": {
+                "eventId": "EV-503",
+                "referenceAlias": "REF-3Q6F",
+                "occurredAt": "2026-04-18T04:35:00Z",
+                "receivedAt": "2026-04-18T04:35:11Z",
+                "fromAlias": "AC-2K9",
+                "toAlias": "AC-4M2",
+                "amountPaise": 600000,
+                "rail": "upi_demo",
+                "kind": "payment",
+                "reversesEventId": null,
+                "datasetVersion": "DEMO-V1"
+              },
+              "wordings": [
+                "2026-04-18 10:05:00 IST, AC-2K9 \u2192 AC-4M2. \u20b96,000.00 prepaid payment \u00b7 reference REF-3Q6F.",
+                "Reference REF-3Q6F records \u20b96,000.00 (prepaid payment) at 2026-04-18 10:05:00 IST, AC-2K9 \u2192 AC-4M2."
+              ]
+            },
+            {
+              "factId": "FACT-EV-504",
+              "evidenceIds": [
+                "EV-504"
+              ],
+              "ledger": {
+                "eventId": "EV-504",
+                "referenceAlias": "REF-4T8B",
+                "occurredAt": "2026-04-18T04:39:00Z",
+                "receivedAt": "2026-04-18T04:39:08Z",
+                "fromAlias": "AC-2K9",
+                "toAlias": "AC-7R6",
+                "amountPaise": 400000,
+                "rail": "imps_demo",
+                "kind": "payment",
+                "reversesEventId": null,
+                "datasetVersion": "DEMO-V1"
+              },
+              "wordings": [
+                "2026-04-18 10:09:00 IST, AC-2K9 \u2192 AC-7R6. \u20b94,000.00 prepaid payment \u00b7 reference REF-4T8B.",
+                "Reference REF-4T8B records \u20b94,000.00 (prepaid payment) at 2026-04-18 10:09:00 IST, AC-2K9 \u2192 AC-7R6."
+              ]
+            },
+            {
+              "factId": "FACT-EV-505",
+              "evidenceIds": [
+                "EV-505"
+              ],
+              "ledger": {
+                "eventId": "EV-505",
+                "referenceAlias": "REF-8W9D",
+                "occurredAt": "2026-04-18T04:41:00Z",
+                "receivedAt": "2026-04-18T04:41:13Z",
+                "fromAlias": "AC-7R6",
+                "toAlias": "AC-9T3",
+                "amountPaise": 125000,
+                "rail": "upi_demo",
+                "kind": "payment",
+                "reversesEventId": null,
+                "datasetVersion": "DEMO-V1"
+              },
+              "wordings": [
+                "2026-04-18 10:11:00 IST, AC-7R6 \u2192 AC-9T3. \u20b91,250.00 prepaid payment \u00b7 reference REF-8W9D.",
+                "Reference REF-8W9D records \u20b91,250.00 (prepaid payment) at 2026-04-18 10:11:00 IST, AC-7R6 \u2192 AC-9T3."
+              ]
+            },
+            {
+              "factId": "FACT-EV-506",
+              "evidenceIds": [
+                "EV-506",
+                "EV-503"
+              ],
+              "ledger": {
+                "eventId": "EV-506",
+                "referenceAlias": "REF-5J1C",
+                "occurredAt": "2026-04-18T04:42:00Z",
+                "receivedAt": "2026-04-18T04:58:00Z",
+                "fromAlias": "AC-4M2",
+                "toAlias": "AC-2K9",
+                "amountPaise": 200000,
+                "rail": "upi_demo",
+                "kind": "reversal",
+                "reversesEventId": "EV-503",
+                "datasetVersion": "DEMO-V1"
+              },
+              "wordings": [
+                "2026-04-18 10:12:00 IST, AC-4M2 \u2192 AC-2K9. \u20b92,000.00 reversed against EV-503 \u00b7 reference REF-5J1C.",
+                "Reference REF-5J1C records \u20b92,000.00 (reversed against EV-503) at 2026-04-18 10:12:00 IST, AC-4M2 \u2192 AC-2K9."
+              ]
+            }
+          ],
+          "statements": [
+            {
+              "statementId": "FACT-EV-501",
+              "kind": "ledger_fact",
+              "factId": "FACT-EV-501",
+              "evidenceIds": [
+                "EV-501"
+              ],
+              "text": "2026-04-18 09:58:00 IST, AC-8F1 \u2192 AC-2K9. \u20b910,000.00 prepaid payment \u00b7 reference REF-7Q2M.",
+              "status": "verified",
+              "reasons": []
+            },
+            {
+              "statementId": "FACT-EV-502",
+              "kind": "ledger_fact",
+              "factId": "FACT-EV-502",
+              "evidenceIds": [
+                "EV-502"
+              ],
+              "text": "2026-04-18 10:02:00 IST, AC-5P8 \u2192 AC-2K9. \u20b98,500.00 prepaid payment \u00b7 reference REF-6A3S.",
+              "status": "verified",
+              "reasons": []
+            },
+            {
+              "statementId": "FACT-EV-503",
+              "kind": "ledger_fact",
+              "factId": "FACT-EV-503",
+              "evidenceIds": [
+                "EV-503"
+              ],
+              "text": "2026-04-18 10:05:00 IST, AC-2K9 \u2192 AC-4M2. \u20b96,000.00 prepaid payment \u00b7 reference REF-3Q6F.",
+              "status": "verified",
+              "reasons": []
+            },
+            {
+              "statementId": "FACT-EV-504",
+              "kind": "ledger_fact",
+              "factId": "FACT-EV-504",
+              "evidenceIds": [
+                "EV-504"
+              ],
+              "text": "2026-04-18 10:09:00 IST, AC-2K9 \u2192 AC-7R6. \u20b94,000.00 prepaid payment \u00b7 reference REF-4T8B.",
+              "status": "verified",
+              "reasons": []
+            },
+            {
+              "statementId": "FACT-EV-505",
+              "kind": "ledger_fact",
+              "factId": "FACT-EV-505",
+              "evidenceIds": [
+                "EV-505"
+              ],
+              "text": "2026-04-18 10:11:00 IST, AC-7R6 \u2192 AC-9T3. \u20b91,250.00 prepaid payment \u00b7 reference REF-8W9D.",
+              "status": "verified",
+              "reasons": []
+            },
+            {
+              "statementId": "FACT-EV-506",
+              "kind": "ledger_fact",
+              "factId": "FACT-EV-506",
+              "evidenceIds": [
+                "EV-506",
+                "EV-503"
+              ],
+              "text": "2026-04-18 10:12:00 IST, AC-4M2 \u2192 AC-2K9. \u20b92,000.00 reversed against EV-503 \u00b7 reference REF-5J1C.",
+              "status": "verified",
+              "reasons": []
+            },
+            {
+              "statementId": "PROP-1",
+              "kind": "inference",
+              "factId": null,
+              "evidenceIds": [
+                "EV-502",
+                "EV-503"
+              ],
+              "text": "A competing inflow could account for some or all of the onward payment.",
+              "status": "needs_review",
+              "reasons": []
+            }
+          ],
+          "openQuestions": [
+            "What were the opening balances and other available funds at the onward accounts?",
+            "What additional records would corroborate or rule out disputed-source attribution?"
+          ]
+        }
+      }
+    },
+    {
+      "revision": 3,
+      "event": {
+        "auditId": "AUD-DBF22C95B5D54D17A1F3F4BFAF0C7330",
+        "caseId": "CASE-1042",
+        "traceRunId": "RUN-EA6FCD5C3305E9FA2D31",
+        "timestamp": "2027-01-01T18:16:20.335365Z",
+        "type": "review_override",
+        "actorAlias": "ANL-12",
+        "previousRevision": 2,
+        "decision": "retain_as_uncertain",
+        "rationale": "Retain the onward link as uncertain pending opening-balance evidence.",
+        "evidenceIds": [
+          "EV-502",
+          "EV-503"
+        ]
+      },
+      "details": {}
+    }
+  ]
+}
